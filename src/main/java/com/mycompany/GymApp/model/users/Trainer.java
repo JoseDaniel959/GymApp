@@ -6,6 +6,7 @@ import java.util.List;
 import com.mycompany.GymApp.model.Training;
 import com.mycompany.GymApp.model.TrainingType;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -24,7 +25,8 @@ public class Trainer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "user_id", nullable = false, unique = true)
     private User user;
 
     @ManyToOne
@@ -41,7 +43,7 @@ public class Trainer {
     protected Trainer() {
     }
 
-    public Trainer(User user, TrainingType specialization) {
+    public Trainer(TrainingType specialization, User user) {
         this.user = user;
         this.specialization = specialization;
     }
