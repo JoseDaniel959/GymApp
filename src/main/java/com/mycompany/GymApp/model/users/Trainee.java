@@ -19,22 +19,76 @@ import jakarta.persistence.OneToOne;
 public class Trainee {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)  
-    Long id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @Column(nullable = true)
-    LocalDate DateOfBith;
+    private LocalDate dateOfBith;
 
     @Column(nullable = true)
-    String address;
+    private String address;
 
     @OneToOne
-    User user;
+    private User user;
 
     @ManyToMany(mappedBy = "trainees")
-    List<Trainer> trainers;
+    private List<Trainer> trainers = new ArrayList<>();
 
-    @OneToMany(mappedBy = "trainingType")
-    List<Training> trainings;
+    @OneToMany(mappedBy = "trainee")
+    private List<Training> trainings = new ArrayList<>();
+
+    public Trainee(LocalDate dateOfBirth, String address, User user) {
+        this.user = user;
+        this.dateOfBith = dateOfBirth;
+        this.address = address;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public LocalDate getDateOfBith() {
+        return dateOfBith;
+    }
+
+    public void setDateOfBith(LocalDate dateOfBith) {
+        this.dateOfBith = dateOfBith;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public List<Trainer> getTrainers() {
+        return trainers;
+    }
+
+    public void setTrainers(List<Trainer> trainers) {
+        this.trainers = trainers;
+    }
+
+    public List<Training> getTrainings() {
+        return trainings;
+    }
+
+    public void setTrainings(List<Training> trainings) {
+        this.trainings = trainings;
+    }
 
 }

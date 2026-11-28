@@ -22,26 +22,68 @@ public class Trainer {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    private Long id;
 
-    @OneToOne 
-    User user;
+    @OneToOne
+    private User user;
 
     @ManyToOne
     @JoinColumn(name = "specialization_id")
-    List<TrainingType> Specialization;
+    private TrainingType specialization;
 
-    @ManyToMany 
-    @JoinTable(
-        name = "trainerXTrainee",
-        joinColumns = @JoinColumn(name = "trainer_id"),
-        inverseJoinColumns = @JoinColumn(name = "trainee_id")
-    )
-    List<Trainee> trainees;
+    @ManyToMany
+    @JoinTable(name = "trainerXTrainee", joinColumns = @JoinColumn(name = "trainer_id"), inverseJoinColumns = @JoinColumn(name = "trainee_id"))
+    private List<Trainee> trainees = new ArrayList<>();
 
     @OneToMany(mappedBy = "trainingType")
-    List<Training> trainings; 
+    private List<Training> trainings = new ArrayList<>();;
 
+    protected Trainer() {
+    }
 
+    public Trainer(User user, TrainingType specialization) {
+        this.user = user;
+        this.specialization = specialization;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public TrainingType getSpecialization() {
+        return this.specialization;
+    }
+
+    public void setSpecialization(TrainingType specialization) {
+        this.specialization = specialization;
+    }
+
+    public List<Trainee> getTrainees() {
+        return trainees;
+    }
+
+    public void setTrainees(List<Trainee> trainees) {
+        this.trainees = trainees;
+    }
+
+    public List<Training> getTrainings() {
+        return trainings;
+    }
+
+    public void setTrainings(List<Training> trainings) {
+        this.trainings = trainings;
+    }
 
 }
