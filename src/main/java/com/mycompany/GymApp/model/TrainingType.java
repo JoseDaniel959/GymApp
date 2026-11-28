@@ -20,11 +20,19 @@ public class TrainingType {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-  
+    @Column(nullable = false, unique = true)
+    private String trainingTypeName;
+
     @OneToMany(mappedBy = "specialization")
     private List<Trainer> trainer = new ArrayList<>();
 
     @OneToMany(mappedBy = "trainingType")
     private List<Training> training = new ArrayList<>();;
 
+    protected TrainingType(){}
+
+    public TrainingType(String trainingTypeName){
+        this.trainingTypeName = trainingTypeName;
+
+    }
 }

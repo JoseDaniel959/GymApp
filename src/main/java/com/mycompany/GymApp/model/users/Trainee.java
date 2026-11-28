@@ -37,6 +37,8 @@ public class Trainee {
     @OneToMany(mappedBy = "trainee")
     private List<Training> trainings = new ArrayList<>();
 
+    protected  Trainee(){}
+    
     public Trainee(LocalDate dateOfBirth, String address, User user) {
         this.user = user;
         this.dateOfBith = dateOfBirth;
