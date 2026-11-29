@@ -17,65 +17,7 @@ public class TrainingService implements IService<TrainingDTO> {
 
     private static final CrudLogger logger = CrudLogger.of(TrainingService.class);
 
-    @Override
-    public TrainingDTO select(Long id) {
-        try {
-            Training training = trainingDao.get(id);
-            logger.selected(id);
-            return Mapper.toTrainingDTO(training);
-
-        } catch (Exception e) {
-            logger.notFound("select", id);
-
-        }
-        return null;
-    }
-
-    @Override
-    public void create(TrainingDTO trainingDTO) {
-        try {
-            Long idTraining = (long) trainingDao.getTotalOfTraining();
-
-            Training newTraining = new Training(
-                idTraining,
-                trainingDTO.traineeId(),
-                trainingDTO.trainerId(),
-                trainingDTO.trainerName(),
-                trainingDTO.trainingType(),
-                trainingDTO.trainingDate(),
-                trainingDTO.trainingDuration()
-            );
-
-            trainingDao.save(idTraining, newTraining);
-            logger.created(idTraining);
-        } catch (Exception e) {
-            logger.exceptionMessage(e);
-
-        }
-    }
-
-    @Override
-    public TrainingDTO update(Long id, TrainingDTO trainingDTO) {
-        try {
-
-            Training trainingToUpdate = trainingDao.get(id);
-
-            trainingToUpdate.setTraineeId(trainingDTO.traineeId());
-            trainingToUpdate.setTrainerid(trainingDTO.trainerId());
-            trainingToUpdate.setTrainerName(trainingDTO.trainerName());
-            trainingToUpdate.setTrainingType(trainingDTO.trainingType());
-            trainingToUpdate.setTrainingDuration(trainingDTO.trainingDuration());
-
-            trainingDao.update(id, trainingToUpdate);
-            logger.updated(id);
-            return Mapper.toTrainingDTO(trainingToUpdate);
-        } catch (Exception e) {
-            logger.exceptionMessage(e);
-        }
-
-        return null;
-    }
-
+  
     @Override
     public void delete(Long id) {
         try {
@@ -93,6 +35,30 @@ public class TrainingService implements IService<TrainingDTO> {
 
     public void setTrainingDao(TrainingDao trainingDao) {
         this.trainingDao = trainingDao;
+    }
+
+    @Override
+    public TrainingDTO select(Long id) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'select'");
+    }
+
+    @Override
+    public void create(TrainingDTO object) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'create'");
+    }
+
+    @Override
+    public TrainingDTO update(Long id, TrainingDTO object) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'update'");
+    }
+
+    @Override
+    public TrainingDTO selectByUsername(String username) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'selectByUsername'");
     }
 
 

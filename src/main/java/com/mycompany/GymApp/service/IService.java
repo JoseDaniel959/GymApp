@@ -9,5 +9,7 @@ public interface IService<T> {
 
     void delete(Long id);
 
+    T selectByUsername(String username);
+
 
 }

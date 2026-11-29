@@ -1,104 +1,68 @@
 package com.mycompany.GymApp.service;
 
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import com.mycompany.GymApp.DAO.IDao;
 import com.mycompany.GymApp.DAO.TraineeDao;
 import com.mycompany.GymApp.DTO.Mapper;
 import com.mycompany.GymApp.DTO.TraineeDTO;
 import com.mycompany.GymApp.Logger.CrudLogger;
-import com.mycompany.GymApp.Utils.PasswordGenerator;
 import com.mycompany.GymApp.model.users.Trainee;
 
 @Service
 public class TraineeService implements IService<TraineeDTO> {
 
     @Autowired
-    private TraineeDao traineeDao;
+    private IDao<Trainee> traineeDao;
 
     private static final CrudLogger logger = CrudLogger.of(TraineeService.class);
 
+
     @Override
     public TraineeDTO select(Long id) {
-        try {
-            Trainee t = traineeDao.get(id);
-            logger.selected(id);
-            return Mapper.toTraineeDTO(t);
-
-        } catch (Exception e) {
-            logger.notFound("select", id);
-
-        }
-        return null;
+        return Mapper.toTraineeDTO(traineeDao.get(id));
     }
 
     @Override
-    public void create(TraineeDTO traineeDTO) {
-
-        try {
-
-            Long idTrainee = (long) traineeDao.getTotalOfTrainee() +1;
-            String traineeUserName = traineeDTO.firstName() + "." + traineeDTO.lastName();
-            if (traineeDao.isUsernameSelected(traineeUserName)) {
-                traineeUserName = traineeUserName + traineeDao.getTotalOfTrainee();
-            }
-
-            // Creación del nuevo trainee que se guardará en la bd
-            Trainee newTrainee = new Trainee(
-                    idTrainee,
-                    traineeDTO.firstName(),
-                    traineeDTO.lastName(),
-                    traineeUserName,
-                    PasswordGenerator.generatePassword(10),
-                    false,
-                    traineeDTO.dateOfBirth(),
-                    traineeDTO.address());
-
-            traineeDao.save(idTrainee, newTrainee);
-            logger.created(idTrainee);
-        } catch (Exception e) {
-            logger.exceptionMessage(e);
-
-        }
+    public void create(TraineeDTO object) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'create'");
     }
 
     @Override
-    public TraineeDTO update(Long id, TraineeDTO traineeDTO) {
-        try {
-            Trainee traineeToUpdate = traineeDao.get(id);
-
-            traineeToUpdate.setFirstName(traineeDTO.firstName());
-            traineeToUpdate.setLastName(traineeDTO.lastName());
-            traineeToUpdate.setDatteOfBirth(traineeDTO.dateOfBirth());
-            traineeToUpdate.setAddress(traineeDTO.address());
-
-            traineeDao.update(id, traineeToUpdate);
-            logger.updated(id);
-            return Mapper.toTraineeDTO(traineeToUpdate);
-        } catch (Exception e) {
-            logger.exceptionMessage(e);
-        }
-        return null;
+    public TraineeDTO update(Long id, TraineeDTO object) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'update'");
     }
 
     @Override
     public void delete(Long id) {
-        try {
-            traineeDao.delete(id);
-            logger.deleted(id);
-        } catch (Exception e) {
-            logger.exceptionMessage(e);
-
-        }
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'delete'");
     }
 
-    public TraineeDao getTraineeDao() {
-        return traineeDao;
-    }
+     
+    // public TraineeDao getTraineeDao() {
+    //     return traineeDao;
+    // }
 
     public void setTraineeDao(TraineeDao traineeDao) {
         this.traineeDao = traineeDao;
     }
 
-    
+    @Override
+    @Transactional (readOnly = true)
+    public TraineeDTO selectByUsername(String username) {
+        Optional<Trainee> traineeOptional = traineeDao.getByUsername(username);
+
+        if(traineeOptional.isEmpty()){
+            System.out.println("ESTOY VACÍO");
+        }
+
+        return Mapper.toTraineeDTO(traineeOptional.get());
+    }
 }
