@@ -1,77 +1,51 @@
 package com.mycompany.GymApp.DAO;
 
-import java.util.HashMap;
 import java.util.Optional;
-import java.util.Map.Entry;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.DependsOn;
-import org.springframework.stereotype.Component;
+
+import org.springframework.stereotype.Repository;
 
 import com.mycompany.GymApp.model.users.Trainee;
 
-@Component
-@DependsOn("traineeMemory")
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+
+@Repository 
 public class TraineeDao implements IDao<Trainee> {
 
-   private HashMap<Long, Trainee> traineeMemory;
+   @PersistenceContext
+   private EntityManager entityManager;
 
    @Override
-   public Trainee get(Long id) throws Exception {
-      if (!Optional.ofNullable(traineeMemory.get(id)).isPresent()) {
-         throw new Exception("Trainee con id " + id + "no se encuentra en la bd");
-      }
-      return traineeMemory.get(id);
+   public Trainee get(Long id) {
+      return entityManager.find(Trainee.class, id);
    }
 
    @Override
-   public Trainee save(Long id, Trainee object) throws Exception {
-      if (Optional.ofNullable(traineeMemory.get(id)).isPresent()) {
-
-         throw new Exception("Trainee con id" + id + "ya creado en la bd");
-
-      }
-      return traineeMemory.put(id, object);
+   public Optional<Trainee> getByUsername(String username) {
+      return entityManager
+            .createQuery("SELECT t FROM Trainee t INNER JOIN t.user u WHERE u.username = :username", Trainee.class)
+            .setParameter("username", username)
+            .getResultStream()
+            .findFirst();
    }
 
    @Override
-   public void delete(Long id) throws Exception {
-      if (!Optional.ofNullable(traineeMemory.get(id)).isPresent()) {
-         throw new Exception("Trainee con id" + id + "no se encuentra en la bd");
-      }
-      traineeMemory.remove(id);
+   public Trainee save(Long id, Trainee object) {
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'save'");
    }
 
    @Override
-   public Trainee update(Long id, Trainee object) throws Exception {
-      if (!Optional.ofNullable(traineeMemory.get(id)).isPresent()) {
-         throw new Exception("Trainee con id" + id + "no se encuentra en la bd");
-      }
-      return traineeMemory.get(id);
+   public void delete(Long id) {
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'delete'");
    }
 
-   public boolean isUsernameSelected(String usernameToSearch) {
-      boolean isPresent = false;
-
-      for (Entry<Long, Trainee> trainee : traineeMemory.entrySet()) {
-         if (trainee.getValue().getUsername().equals(usernameToSearch)) {
-            isPresent = true;
-         }
-      }
-      return isPresent;
-   }
-
-   public Integer getTotalOfTrainee() {
-      return traineeMemory.size();
-   }
-
-   public HashMap<Long, Trainee> getTraineeMemory() {
-      return traineeMemory;
-   }
-
-   @Autowired
-   public void setTraineeMemory(HashMap<Long, Trainee> traineeMemory) {
-      this.traineeMemory = traineeMemory;
+   @Override
+   public Trainee update(Long id, Trainee object) {
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'update'");
    }
 
 }

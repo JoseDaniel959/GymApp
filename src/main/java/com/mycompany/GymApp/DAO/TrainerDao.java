@@ -6,70 +6,56 @@ import java.util.Map.Entry;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.DependsOn;
+import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.stereotype.Component;
 import com.mycompany.GymApp.model.users.Trainer;
 
 @Component
-@DependsOn("trainerMemory")
 public class TrainerDao implements IDao<Trainer> {
 
-   private HashMap<Long, Trainer> trainerMemory;
+   @Autowired 
+   private LocalContainerEntityManagerFactoryBean entityManager;
 
    @Override
-   public Trainer get(Long id) throws Exception {
-      if (!Optional.ofNullable(trainerMemory.get(id)).isPresent()) {
-         throw new Exception("Trainer con id " + id + "no se encuentra en la bd");
-      }
-      return trainerMemory.get(id);
-   }
-
-   @Override
-   public Trainer save(Long id, Trainer object) throws Exception {
-      if (Optional.ofNullable(trainerMemory.get(id)).isPresent()) {
-         throw new Exception("Trainer con id" + id + "ya creado en la bd");
-      }
-
-      return trainerMemory.put(id, object);
+   public Trainer get(Long id){
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'get'");
    }
 
    @Override
-   public void delete(Long id) throws Exception {
-      if (!Optional.ofNullable(trainerMemory.get(id)).isPresent()) {
-         throw new Exception("Trainer con id" + id + "no se encuentra en la bd");
-      }
-      trainerMemory.remove(id);
+   public Trainer save(Long id, Trainer object){
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'save'");
    }
 
    @Override
-   public Trainer update(Long id, Trainer object) throws Exception {
-      if (!Optional.ofNullable(trainerMemory.get(id)).isPresent()) {
-         throw new Exception("Trainer con id" + id + "no se encuentra en la bd");
-      }
-      return trainerMemory.get(id);
+   public void delete(Long id){
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'delete'");
    }
 
-   public Integer getTotalOfTrainer() {
-      return trainerMemory.size();
+   @Override
+   public Trainer update(Long id, Trainer object){
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'update'");
    }
 
-   public boolean isUsernameSelected(String usernameToSearch) {
-      boolean isPresent = false;
-
-      for (Entry<Long, Trainer> trainer : trainerMemory.entrySet()) {
-         if (trainer.getValue().getUsername().equals(usernameToSearch)) {
-            isPresent = true;
-         }
-      }
-      return isPresent;
+   @Override
+   public Optional<Trainer> getByUsername(String username) {
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'getByUsername'");
    }
 
-   public HashMap<Long, Trainer> getTrainerMemory() {
-      return trainerMemory;
-   }
+   // public boolean isUsernameSelected(String usernameToSearch) {
+   // boolean isPresent = false;
 
-   @Autowired
-   public void setTrainerMemory(HashMap<Long, Trainer> trainerMemory) {
-      this.trainerMemory = trainerMemory;
-   }
+   // for (Entry<Long, Trainer> trainer : trainerMemory.entrySet()) {
+   // if (trainer.getValue().getUsername().equals(usernameToSearch)) {
+   // isPresent = true;
+   // }
+   // }
+   // return isPresent;
+   // }
+
 
 }
