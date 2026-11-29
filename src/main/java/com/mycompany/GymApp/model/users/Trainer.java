@@ -37,7 +37,7 @@ public class Trainer {
     @JoinTable(name = "trainerXTrainee", joinColumns = @JoinColumn(name = "trainer_id"), inverseJoinColumns = @JoinColumn(name = "trainee_id"))
     private List<Trainee> trainees = new ArrayList<>();
 
-    @OneToMany(mappedBy = "trainingType")
+    @OneToMany(mappedBy = "trainer")
     private List<Training> trainings = new ArrayList<>();;
 
     protected Trainer() {

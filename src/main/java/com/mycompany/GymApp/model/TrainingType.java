@@ -20,7 +20,7 @@ public class TrainingType {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true)
+    @Column(name =  "trainig_type_name", nullable = false, unique = true)
     private String trainingTypeName;
 
     @OneToMany(mappedBy = "specialization")

@@ -24,8 +24,8 @@ public class Trainee {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = true)
-    private LocalDate dateOfBith;
+    @Column(name =  "date_of_birth", nullable = true)
+    private LocalDate dateOfBirth;
 
     @Column(nullable = true)
     private String address;
@@ -44,7 +44,7 @@ public class Trainee {
 
     public Trainee(LocalDate dateOfBirth, String address, User user) {
         this.user = user;
-        this.dateOfBith = dateOfBirth;
+        this.dateOfBirth = dateOfBirth;
         this.address = address;
     }
 
@@ -57,11 +57,11 @@ public class Trainee {
     }
 
     public LocalDate getDateOfBith() {
-        return dateOfBith;
+        return dateOfBirth;
     }
 
     public void setDateOfBith(LocalDate dateOfBith) {
-        this.dateOfBith = dateOfBith;
+        this.dateOfBirth = dateOfBith;
     }
 
     public String getAddress() {
