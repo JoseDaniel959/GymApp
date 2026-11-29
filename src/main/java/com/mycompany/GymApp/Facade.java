@@ -4,28 +4,30 @@ package com.mycompany.GymApp;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import com.mycompany.GymApp.service.TraineeService;
+import com.mycompany.GymApp.DTO.TraineeDTO;
+import com.mycompany.GymApp.model.users.Trainee;
+import com.mycompany.GymApp.service.IService;
 import com.mycompany.GymApp.service.TrainerService;
 import com.mycompany.GymApp.service.TrainingService;
 
 @Component 
 public class Facade {
-    TraineeService traineeService;
+    IService<TraineeDTO> traineeService;
     TrainerService trainerService;
     TrainingService trainingService;
     
     @Autowired 
-    public Facade(TraineeService traineeService, TrainerService trainerService, TrainingService trainingService) {
+    public Facade(IService<TraineeDTO> traineeService, TrainerService trainerService, TrainingService trainingService) {
         this.traineeService = traineeService;
         this.trainerService = trainerService;
         this.trainingService = trainingService;
     }
 
-    public TraineeService getTraineeService() {
+    public IService<TraineeDTO> getTraineeService() {
         return traineeService;
     }
 
-    public void setTraineeService(TraineeService traineeService) {
+    public void setTraineeService(IService<TraineeDTO> traineeService) {
         this.traineeService = traineeService;
     }
 
