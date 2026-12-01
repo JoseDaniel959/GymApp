@@ -9,4 +9,4 @@ public record TraineeDTO(
     String username,
     Boolean isActive,
     LocalDate dateOfBirth, 
-    String address) implements IUserData {}
+    String address) implements IUserDTO {}

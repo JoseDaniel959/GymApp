@@ -7,6 +7,7 @@ import com.mycompany.GymApp.model.Training;
 import com.mycompany.GymApp.model.TrainingType;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -29,12 +30,13 @@ public class Trainer {
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     private User user;
 
-    @ManyToOne
+    @ManyToOne(cascade = CascadeType.PERSIST)
     @JoinColumn(name = "specialization_id")
     private TrainingType specialization;
 
     @ManyToMany
     @JoinTable(name = "trainerXTrainee", joinColumns = @JoinColumn(name = "trainer_id"), inverseJoinColumns = @JoinColumn(name = "trainee_id"))
+    @Column(nullable = true)
     private List<Trainee> trainees = new ArrayList<>();
 
     @OneToMany(mappedBy = "trainer")
@@ -88,4 +90,10 @@ public class Trainer {
         this.trainings = trainings;
     }
 
+    @Override
+    public String toString() {
+        return "Trainer [id=" + id + ", user=" + user + ", specialization=" + specialization +  "]";
+    }
+
+    
 }

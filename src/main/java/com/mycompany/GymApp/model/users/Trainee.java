@@ -37,7 +37,7 @@ public class Trainee {
     @ManyToMany(mappedBy = "trainees")
     private List<Trainer> trainers = new ArrayList<>();
 
-    @OneToMany(mappedBy = "trainee")
+    @OneToMany(mappedBy = "trainee",  cascade = CascadeType.REMOVE)
     private List<Training> trainings = new ArrayList<>();
 
     protected  Trainee(){}

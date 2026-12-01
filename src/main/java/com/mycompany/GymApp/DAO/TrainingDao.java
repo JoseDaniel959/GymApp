@@ -1,49 +1,87 @@
 package com.mycompany.GymApp.DAO;
 
-import java.util.HashMap;
+import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.DependsOn;
-import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.stereotype.Component;
 
 import com.mycompany.GymApp.model.Training;
+import com.mycompany.GymApp.model.TrainingType;
+
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 
 @Component
-public class TrainingDao implements IDao<Training> {
+public class TrainingDao {
 
-   @Autowired 
-   private LocalContainerEntityManagerFactoryBean entityManager;
+  @PersistenceContext
+  private EntityManager entityManager;
 
-   @Override
-   public Training get(Long id){
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'get'");
-   }
+  public Optional<TrainingType> getTrainingType(Long id) {
+    return Optional.ofNullable(entityManager.find(TrainingType.class, id));
+  }
 
-   @Override
-   public Training save(Long id, Training object){
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'save'");
-   }
+  public Optional<Training> addTraining(Training newTrainig) {
+    entityManager.persist(newTrainig);
+    System.out.println("soy el new trainng " + newTrainig.toString());
+    return Optional.ofNullable(newTrainig);
 
-   @Override
-   public void delete(Long id){
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'delete'");
-   }
+  }
 
-   @Override
-   public Training update(Long id, Training object){
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'update'");
-   }
+  public Optional<List<Training>> getTraineeTrainings(
+      String traineeUsername,
+      LocalDate fromDate,
+      LocalDate toDate,
+      String trainerUsername,
+      Long trainingTypeId) {
+    List<Training> result = entityManager.createQuery("""
+        SELECT t FROM Training t
+        INNER JOIN t.trainee te
+        INNER JOIN te.user traineeUser
+        INNER JOIN t.trainer tr
+        INNER JOIN tr.user trainerUser
+        WHERE traineeUser.username = :traineeUsername
+          AND t.trainingDate >= :fromDate
+          AND t.trainingDate <= :toDate
+          AND trainerUser.username = :trainerUsername
+          AND t.trainingType.id = :trainingTypeId
+        ORDER BY t.trainingDate DESC
+        """, Training.class)
+        .setParameter("traineeUsername", traineeUsername)
+        .setParameter("fromDate", fromDate)
+        .setParameter("toDate", toDate)
+        .setParameter("trainerUsername", trainerUsername)
+        .setParameter("trainingTypeId", trainingTypeId)
+        .getResultList();
 
-   @Override
-   public Optional<Training> getByUsername(String username) {
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'getByUsername'");
-   }
+    return result.isEmpty() ? Optional.empty() : Optional.of(result);
+  }
+
+  public Optional<List<Training>> getTrainerTrainings(
+      String trainerUsername,
+      LocalDate fromDate,
+      LocalDate toDate,
+      String traineeUsername) {
+    List<Training> result = entityManager.createQuery("""
+        SELECT t FROM Training t
+        INNER JOIN t.trainer tr
+        INNER JOIN tr.user trainerUser
+        INNER JOIN t.trainee te
+        INNER JOIN te.user traineeUser
+        WHERE trainerUser.username = :trainerUsername
+          AND t.trainingDate >= :fromDate
+          AND t.trainingDate <= :toDate
+          AND traineeUser.username = :traineeUsername
+        ORDER BY t.trainingDate DESC
+        """, Training.class)
+        .setParameter("trainerUsername", trainerUsername)
+        .setParameter("fromDate", fromDate)
+        .setParameter("toDate", toDate)
+        .setParameter("traineeUsername", traineeUsername)
+        .getResultList();
+
+    return result.isEmpty() ? Optional.empty() : Optional.of(result);
+  }
 
 }

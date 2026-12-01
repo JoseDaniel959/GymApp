@@ -80,11 +80,11 @@ public class Training {
         this.trainer = trainer;
     }
 
-    public String getTrainerName() {
+    public String getTrainingName() {
         return trainingName;
     }
 
-    public void setTrainerName(String trainerName) {
+    public void setTrainingName(String trainerName) {
         this.trainingName = trainerName;
     }
 
@@ -103,8 +103,23 @@ public class Training {
     public void setTrainingDate(LocalDate trainingDate) {
         this.trainingDate = trainingDate;
     }
-    
-    
+
+    public Long getTrainingDuration() {
+        return trainingDuration;
+    }
+
+    public void setTrainingDuration(Long trainingDuration) {
+        this.trainingDuration = trainingDuration;
+    }
+
+
+
+    @Override
+    public String toString() {
+        return "Training [id=" + id + ", trainee=" + trainee + ", trainer=" + trainer + ", trainingName=" + trainingName
+                + ", trainingType=" + trainingType + ", trainingDate=" + trainingDate + ", trainingDuration="
+                + trainingDuration + "]";
+    }
     
 
 }

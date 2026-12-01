@@ -1,7 +1,10 @@
 package com.mycompany.GymApp.service;
 
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.mycompany.GymApp.DAO.TrainerDao;
 import com.mycompany.GymApp.DTO.Mapper;
@@ -12,50 +15,62 @@ import com.mycompany.GymApp.model.users.Trainer;
 import com.mycompany.GymApp.model.users.User;
 
 @Service
-public class TrainerService implements IService<TrainerDTO> {
+public class TrainerService {
 
     @Autowired
     private TrainerDao trainerDao;
 
     private static final CrudLogger logger = CrudLogger.of(TrainerService.class);
 
-    public TrainerDao getTrainerDao() {
-        return trainerDao;
-    }
-
-    public void setTrainerDao(TrainerDao trainerDao) {
-        this.trainerDao = trainerDao;
-    }
-
-    @Override
-    public TrainerDTO select(Long id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'select'");
-    }
-
-    @Override
-    public void create(TrainerDTO object) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'create'");
-    }
-
-    @Override
-    public TrainerDTO update(Long id, TrainerDTO object) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'update'");
-    }
-
-    @Override
-    public void delete(Long id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'delete'");
-    }
-
-    @Override
+    @Transactional(readOnly = true)
     public TrainerDTO selectByUsername(String username) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'selectByUsername'");
+        Optional<Trainer> traineeOptional = trainerDao.getByUsername(username);
+
+        if (traineeOptional.isEmpty()) {
+            System.out.println("ESTOY VACÍO");
+        }
+
+        Trainer selectedTrainer = traineeOptional.get();
+
+        logger.selected(selectedTrainer.getId());
+
+        return Mapper.toTrainerDTO(traineeOptional.get());
     }
 
+    @Transactional
+    public TrainerDTO create(TrainerDTO traineeDTO) {
+
+        String traineeUserName = traineeDTO.firstName() + "." + traineeDTO.lastName();
+        if (trainerDao.getByUsername(traineeUserName).isPresent()) {
+            traineeUserName = traineeUserName + trainerDao.getTotalOfUser();
+        }
+        User newUser = new User(
+                traineeDTO.firstName(),
+                traineeDTO.lastName(),
+                traineeUserName,
+                PasswordGenerator.generatePassword(10),
+                false);
+
+        Trainer newTrainer = new Trainer(traineeDTO.specialization(), newUser);
+        Trainer createTrainer = trainerDao.save(newTrainer);
+
+        logger.created(createTrainer.getId());
+
+        return Mapper.toTrainerDTO(createTrainer);
+    }
+
+     @Transactional
+    public TrainerDTO logIn(String username, String password) throws Exception {
+        Optional<Trainer> trainerOptional = trainerDao.getByUsername(username);
+        
+        if (trainerOptional.isEmpty()) {
+            throw new Exception("Usuario o Contraseña Incorrecto");
+        } else if (!trainerOptional.get().getUser().getPassword().equals(password)) {
+            throw new Exception("Usuario o Contraseña Incorrecto");
+        }
+
+        return Mapper.toTrainerDTO(trainerOptional.get());
+
+    }
 
 }
