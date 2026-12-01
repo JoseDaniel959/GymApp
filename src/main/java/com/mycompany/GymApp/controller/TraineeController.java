@@ -21,7 +21,6 @@ public class TraineeController {
     @GetMapping("/{username}")
     public ResponseEntity<TraineeDTO> getTraineeById(
         @PathVariable("username") String username) throws Exception {
-            System.out.println(username);
         return ResponseEntity.ok(traineeService.selectByUsername(username));
     }
 }

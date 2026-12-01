@@ -11,6 +11,7 @@ import com.mycompany.GymApp.DTO.Mapper;
 import com.mycompany.GymApp.DTO.UserDTO;
 import com.mycompany.GymApp.DTO.Requests.User.ChangeActiveStatusDTO;
 import com.mycompany.GymApp.DTO.Requests.User.ChangePasswordRequestDTO;
+import com.mycompany.GymApp.DTO.Requests.User.LogInRequestDTO;
 import com.mycompany.GymApp.Logger.CrudLogger;
 import com.mycompany.GymApp.model.users.User;
 
@@ -74,11 +75,24 @@ public class UserService {
 
         User userToUpdate = userOptional.get();
         userToUpdate.setIsActive(changeActiveStatusDTO.newActiveStatus());
-        
-        
+
         logger.updated(userToUpdate.getId());
 
         return Mapper.toUserDTO(userToUpdate);
+
+    }
+
+    @Transactional
+    public UserDTO logIn(LogInRequestDTO logInRequestDTO) throws Exception {
+        Optional<User> userOptional = userDao.getByUsername(logInRequestDTO.username());
+
+        if (userOptional.isEmpty()) {
+            throw new Exception("Usuario o Contraseña Incorrecto");
+        } else if (!userOptional.get().getPassword().equals(logInRequestDTO.password())) {
+            throw new Exception("Usuario o Contraseña Incorrecto");
+        }
+
+        return Mapper.toUserDTO(userOptional.get());
 
     }
 }

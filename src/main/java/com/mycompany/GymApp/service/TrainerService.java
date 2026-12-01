@@ -31,7 +31,7 @@ public class TrainerService {
         }
 
         Trainer selectedTrainer = traineeOptional.get();
-
+        System.out.println("me seleccionaron "+ selectedTrainer );
         logger.selected(selectedTrainer.getId());
 
         return Mapper.toTrainerDTO(traineeOptional.get());
@@ -51,7 +51,8 @@ public class TrainerService {
                 PasswordGenerator.generatePassword(10),
                 false);
 
-        Trainer newTrainer = new Trainer(traineeDTO.specialization(), newUser);
+
+        Trainer newTrainer = new Trainer(null, newUser);
         Trainer createTrainer = trainerDao.save(newTrainer);
 
         logger.created(createTrainer.getId());
