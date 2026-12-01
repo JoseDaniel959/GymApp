@@ -1,75 +1,66 @@
 package com.mycompany.GymApp.DAO;
 
-import java.util.HashMap;
+import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
-import java.util.Map.Entry;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.DependsOn;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
+
 import com.mycompany.GymApp.model.users.Trainer;
 
-@Component
-@DependsOn("trainerMemory")
-public class TrainerDao implements IDao<Trainer> {
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 
-   private HashMap<Long, Trainer> trainerMemory;
+@Repository
+public class TrainerDao {
 
-   @Override
-   public Trainer get(Long id) throws Exception {
-      if (!Optional.ofNullable(trainerMemory.get(id)).isPresent()) {
-         throw new Exception("Trainer con id " + id + "no se encuentra en la bd");
-      }
-      return trainerMemory.get(id);
+   @PersistenceContext
+   private EntityManager entityManager;
+
+   public Optional<Trainer> get(Long id) {
+      return Optional.ofNullable(entityManager.find(Trainer.class, id));
    }
 
-   @Override
-   public Trainer save(Long id, Trainer object) throws Exception {
-      if (Optional.ofNullable(trainerMemory.get(id)).isPresent()) {
-         throw new Exception("Trainer con id" + id + "ya creado en la bd");
-      }
-
-      return trainerMemory.put(id, object);
+   public Optional<Trainer> getByUsername(String username) {
+      return entityManager
+            .createQuery("SELECT t FROM Trainer t INNER JOIN t.user u WHERE u.username = :username", Trainer.class)
+            .setParameter("username", username)
+            .getResultStream()
+            .findFirst();
    }
 
-   @Override
-   public void delete(Long id) throws Exception {
-      if (!Optional.ofNullable(trainerMemory.get(id)).isPresent()) {
-         throw new Exception("Trainer con id" + id + "no se encuentra en la bd");
-      }
-      trainerMemory.remove(id);
+   public Trainer save(Trainer trainer) {
+      entityManager.persist(trainer);
+      return this.getByUsername(trainer.getUser().getUsername()).get();
    }
 
-   @Override
-   public Trainer update(Long id, Trainer object) throws Exception {
-      if (!Optional.ofNullable(trainerMemory.get(id)).isPresent()) {
-         throw new Exception("Trainer con id" + id + "no se encuentra en la bd");
-      }
-      return trainerMemory.get(id);
+   public Optional<List<Trainer>> getTrainersNotAssignedToTrainee(String traineeUsername) {
+      List<Trainer> result = entityManager.createQuery("""
+            SELECT tr FROM Trainer tr
+            WHERE tr.id NOT IN (
+                SELECT t.id FROM Trainee te
+                JOIN te.trainers t
+                JOIN te.user u
+                WHERE u.username = :traineeUsername
+            )
+            """, Trainer.class)
+            .setParameter("traineeUsername", traineeUsername)
+            .getResultList();
+
+      return result.isEmpty() ? Optional.empty() : Optional.of(result);
    }
 
-   public Integer getTotalOfTrainer() {
-      return trainerMemory.size();
+   public Long getTotalOfUser() {
+      return entityManager
+            .createQuery("SELECT COUNT(*) FROM User", Long.class)
+            .getSingleResult();
    }
 
-   public boolean isUsernameSelected(String usernameToSearch) {
-      boolean isPresent = false;
-
-      for (Entry<Long, Trainer> trainer : trainerMemory.entrySet()) {
-         if (trainer.getValue().getUsername().equals(usernameToSearch)) {
-            isPresent = true;
-         }
-      }
-      return isPresent;
-   }
-
-   public HashMap<Long, Trainer> getTrainerMemory() {
-      return trainerMemory;
-   }
-
-   @Autowired
-   public void setTrainerMemory(HashMap<Long, Trainer> trainerMemory) {
-      this.trainerMemory = trainerMemory;
+   public List<Trainer> getTrainersByIds(Collection<Long> ids) {
+      return entityManager.createQuery(
+            "SELECT tr FROM Trainer tr WHERE tr.id IN :ids", Trainer.class)
+            .setParameter("ids", ids)
+            .getResultList();
    }
 
 }

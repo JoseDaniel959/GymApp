@@ -3,34 +3,59 @@ package com.mycompany.GymApp.DTO;
 import com.mycompany.GymApp.model.Training;
 import com.mycompany.GymApp.model.users.Trainee;
 import com.mycompany.GymApp.model.users.Trainer;
+import com.mycompany.GymApp.model.users.User;
 
 public class Mapper {
 
-    public static TraineeDTO toTraineeDTO(Trainee trainee){
+    public static TraineeDTO toTraineeDTO(Trainee trainee) {
         return new TraineeDTO(
-            trainee.getFirstName(),
-            trainee.getLastName(),
-            trainee.getDatteOfBirth(),
-            trainee.getAddress());
+                trainee.getId(),
+                trainee.getUser().getFirstName(),
+                trainee.getUser().getLastName(),
+                trainee.getUser().getUsername(),
+                trainee.getUser().getIsActive(),
+                trainee.getDateOfBith(),
+                trainee.getAddress());
     }
 
-    public static TrainerDTO toTrainerDTO(Trainer trainer){
+    public static TrainerDTO toTrainerDTO(Trainer trainer) {
         return new TrainerDTO(
-            trainer.getFirstName(),
-            trainer.getLastName(),
-            trainer.getSpecialization()
-        );
+                trainer.getId(),
+                trainer.getUser().getFirstName(),
+                trainer.getUser().getLastName(),
+                trainer.getUser().getUsername(),
+                trainer.getUser().getIsActive(),
+                trainer.getSpecialization());
+
     }
 
-    public static TrainingDTO toTrainingDTO(Training trainig){
-        return new TrainingDTO(
-            trainig.getTraineeId(),
-            trainig.getTrainerid(),
-            trainig.getTrainerName(),
-            trainig.getTrainingType(),
-            trainig.getTrainingDate(),
-            trainig.getTrainingDuration());
+    public static UserDTO toUserDTO(User user) {
+        return new UserDTO(
+                user.getId(),
+                user.getFirstName(),
+                user.getLastName(),
+                user.getUsername(),
+                user.getIsActive());
     }
 
+    // public static User toUser(UserDTO userDTO){
+    //     return new User(
+    //         userDTO.firstName(),
+    //          userDTO.lastName(),
+    //          userDTO.username(),
+    //          userDTO.pass, null)
+    // }
+
+     public static TrainingDTO toTrainingDTO(Training training){
+     return new TrainingDTO(
+     training.getId(),
+     training.getTrainee().getId(),
+     training.getTrainer().getId(),
+     training.getTrainingName(),
+     training.getTrainingType(),
+     training.getTrainingDate(),
+     training.getTrainingDuration()
+     );
+     }
 
 }

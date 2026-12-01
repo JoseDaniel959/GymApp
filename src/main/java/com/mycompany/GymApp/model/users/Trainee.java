@@ -1,40 +1,99 @@
 package com.mycompany.GymApp.model.users;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
-public class Trainee extends User {
+import com.mycompany.GymApp.model.Training;
 
-    private LocalDate DateOfBirth;
-    private String Address;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 
-    public Trainee(Long userId, String firstName, String lastName,String username, String password, Boolean isActive, LocalDate dateOfBirth,
-            String address) {
-        super(userId, firstName, lastName,username, password, isActive);
-        this.DateOfBirth = dateOfBirth;
-        this.Address = address;
+@Entity
+public class Trainee {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name =  "date_of_birth", nullable = true)
+    private LocalDate dateOfBirth;
+
+    @Column(nullable = true)
+    private String address;
+
+    @OneToOne(cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "user_id", nullable = false, unique = true)
+    private User user;
+
+    @ManyToMany(mappedBy = "trainees")
+    private List<Trainer> trainers = new ArrayList<>();
+
+    @OneToMany(mappedBy = "trainee",  cascade = CascadeType.REMOVE)
+    private List<Training> trainings = new ArrayList<>();
+
+    protected  Trainee(){}
+
+    public Trainee(LocalDate dateOfBirth, String address, User user) {
+        this.user = user;
+        this.dateOfBirth = dateOfBirth;
+        this.address = address;
     }
 
-    public LocalDate getDatteOfBirth() {
-        return DateOfBirth;
+    public Long getId() {
+        return id;
     }
 
-    public void setDatteOfBirth(LocalDate datteOfBirth) {
-        DateOfBirth = datteOfBirth;
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public LocalDate getDateOfBith() {
+        return dateOfBirth;
+    }
+
+    public void setDateOfBith(LocalDate dateOfBith) {
+        this.dateOfBirth = dateOfBith;
     }
 
     public String getAddress() {
-        return Address;
+        return address;
     }
 
     public void setAddress(String address) {
-        Address = address;
+        this.address = address;
     }
 
-    @Override
-    public String toString() {
-        return "Trainee [DateOfBirth=" + DateOfBirth + ", Address=" + Address + ", getUserId()=" + getUserId()
-                + ", getFirstName()=" + getFirstName() + ", getLastName()=" + getLastName() + ", getPassWord()="
-                + getPassWord() + ", getIsActive()=" + getIsActive() + "]";
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public List<Trainer> getTrainers() {
+        return trainers;
+    }
+
+    public void setTrainers(List<Trainer> trainers) {
+        this.trainers = trainers;
+    }
+
+    public List<Training> getTrainings() {
+        return trainings;
+    }
+
+    public void setTrainings(List<Training> trainings) {
+        this.trainings = trainings;
     }
 
 }

@@ -1,100 +1,151 @@
 package com.mycompany.GymApp.service;
 
+import com.mycompany.GymApp.service.TraineeService;
+
+import jakarta.transaction.Transactional;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.hibernate.internal.build.AllowSysOut;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.mycompany.GymApp.DAO.IDao;
+import com.mycompany.GymApp.DAO.TraineeDao;
+import com.mycompany.GymApp.DAO.TrainerDao;
 import com.mycompany.GymApp.DAO.TrainingDao;
 import com.mycompany.GymApp.DTO.Mapper;
 import com.mycompany.GymApp.DTO.TrainingDTO;
+import com.mycompany.GymApp.DTO.Requests.Training.TraineeTrainingsCriteriaRequestDTO;
+import com.mycompany.GymApp.DTO.Requests.Training.TrainerTrainingCriteriaRequestDTO;
+import com.mycompany.GymApp.DTO.Requests.Training.TrainingRequestDTO;
 import com.mycompany.GymApp.Logger.CrudLogger;
 import com.mycompany.GymApp.model.Training;
+import com.mycompany.GymApp.model.TrainingType;
+import com.mycompany.GymApp.model.users.Trainee;
+import com.mycompany.GymApp.model.users.Trainer;
 
 @Service
-public class TrainingService implements IService<TrainingDTO> {
+public class TrainingService {
 
     @Autowired
     private TrainingDao trainingDao;
 
+    @Autowired
+    private TrainerDao trainerDao;
+
+    @Autowired
+    private TraineeDao traineeDao;
+
     private static final CrudLogger logger = CrudLogger.of(TrainingService.class);
 
-    @Override
-    public TrainingDTO select(Long id) {
-        try {
-            Training training = trainingDao.get(id);
-            logger.selected(id);
-            return Mapper.toTrainingDTO(training);
-
-        } catch (Exception e) {
-            logger.notFound("select", id);
-
+    @Transactional
+    public TrainingDTO addTraining(TrainingRequestDTO trainingRequestDTO) throws Exception {
+        Optional<Trainee> traineeOptional = traineeDao.get(trainingRequestDTO.traineeId());
+        Optional<Trainer> trainerOptional = trainerDao.get(trainingRequestDTO.trainerId());
+        Optional<TrainingType> trainingTypeOptional = trainingDao.getTrainingType(trainingRequestDTO.trainingType());
+        if (traineeOptional.isEmpty() || trainerOptional.isEmpty()) {
+            throw new Exception("trainee o trainer no existen en la base de datos");
+        } else if (trainingTypeOptional.isEmpty()) {
+            throw new Exception("TrainingType no existe en la base de datos");
         }
-        return null;
+        Training newTraining = new Training(
+                traineeOptional.get(),
+                trainerOptional.get(),
+                trainingRequestDTO.trainingName(),
+                trainingTypeOptional.get(),
+                trainingRequestDTO.trainingDate(),
+                trainingRequestDTO.trainingDuration());
+
+        Training createdTrainig = trainingDao.addTraining(newTraining).get();
+
+        logger.created(createdTrainig.getId());
+        return Mapper.toTrainingDTO(createdTrainig);
+
     }
 
-    @Override
-    public void create(TrainingDTO trainingDTO) {
-        try {
-            Long idTraining = (long) trainingDao.getTotalOfTraining();
-
-            Training newTraining = new Training(
-                idTraining,
-                trainingDTO.traineeId(),
-                trainingDTO.trainerId(),
-                trainingDTO.trainerName(),
-                trainingDTO.trainingType(),
-                trainingDTO.trainingDate(),
-                trainingDTO.trainingDuration()
-            );
-
-            trainingDao.save(idTraining, newTraining);
-            logger.created(idTraining);
-        } catch (Exception e) {
-            logger.exceptionMessage(e);
-
+    @Transactional
+    public List<Training> getTraineeTrainingByCriteria(TraineeTrainingsCriteriaRequestDTO criteria) throws Exception {
+        if (criteria == null) {
+            throw new Exception("Los criterios no pueden ser nulos");
         }
-    }
-
-    @Override
-    public TrainingDTO update(Long id, TrainingDTO trainingDTO) {
-        try {
-
-            Training trainingToUpdate = trainingDao.get(id);
-
-            trainingToUpdate.setTraineeId(trainingDTO.traineeId());
-            trainingToUpdate.setTrainerid(trainingDTO.trainerId());
-            trainingToUpdate.setTrainerName(trainingDTO.trainerName());
-            trainingToUpdate.setTrainingType(trainingDTO.trainingType());
-            trainingToUpdate.setTrainingDuration(trainingDTO.trainingDuration());
-
-            trainingDao.update(id, trainingToUpdate);
-            logger.updated(id);
-            return Mapper.toTrainingDTO(trainingToUpdate);
-        } catch (Exception e) {
-            logger.exceptionMessage(e);
+        if (criteria.username() == null || criteria.username().isBlank()) {
+            throw new Exception("username no puede ser nulo ni vacío");
+        }
+        if (criteria.fromDate() == null) {
+            throw new Exception("fromDate no puede ser nulo");
+        }
+        if (criteria.toDate() == null) {
+            throw new Exception("toDate no puede ser nulo");
+        }
+        if (criteria.trainerUsername() == null || criteria.trainerUsername().isBlank()) {
+            throw new Exception("trainerUsername no puede ser nulo ni vacío");
+        }
+        if (criteria.trainingType() == null) {
+            throw new Exception("trainingType no puede ser nulo");
+        }
+        if (criteria.fromDate().isAfter(criteria.toDate())) {
+            throw new Exception("fromDate no puede ser posterior a toDate");
         }
 
-        return null;
-    }
-
-    @Override
-    public void delete(Long id) {
-        try {
-            trainingDao.delete(id);
-            logger.deleted(id);
-        } catch (Exception e) {
-            logger.exceptionMessage(e);
-
+        if (traineeDao.getByUsername(criteria.username()).isEmpty()) {
+            throw new Exception("El trainee no existe en la base de datos");
         }
+
+        return trainingDao.getTraineeTrainings(
+                criteria.username(),
+                criteria.fromDate(),
+                criteria.toDate(),
+                criteria.trainerUsername(),
+                criteria.trainingType())
+                .orElseThrow(() -> new Exception("No se encontraron trainings con los criterios dados"));
     }
 
-    public TrainingDao getTrainingDao() {
-        return trainingDao;
+    @Transactional
+    public List<Training> getTrainerTrainingByCriteria(TrainerTrainingCriteriaRequestDTO criteria) throws Exception {
+        if (criteria == null) {
+            throw new Exception("Los criterios no pueden ser nulos");
+        }
+        if (criteria.username() == null || criteria.username().isBlank()) {
+            throw new Exception("username no puede ser nulo ni vacío");
+        }
+        if (criteria.fromDate() == null) {
+            throw new Exception("fromDate no puede ser nulo");
+        }
+        if (criteria.toDate() == null) {
+            throw new Exception("toDate no puede ser nulo");
+        }
+        if (criteria.traineeUsername() == null || criteria.traineeUsername().isBlank()) {
+            throw new Exception("traineeUsername no puede ser nulo ni vacío");
+        }
+        if (criteria.fromDate().isAfter(criteria.toDate())) {
+            throw new Exception("fromDate no puede ser posterior a toDate");
+        }
+
+        if (trainerDao.getByUsername(criteria.username()).isEmpty()) {
+            throw new Exception("El trainer no existe en la base de datos");
+        }
+
+        return trainingDao.getTrainerTrainings(
+                criteria.username(),
+                criteria.fromDate(),
+                criteria.toDate(),
+                criteria.traineeUsername())
+                .orElseThrow(() -> new Exception("No se encontraron trainings con los criterios dados"));
     }
 
-    public void setTrainingDao(TrainingDao trainingDao) {
-        this.trainingDao = trainingDao;
+    @Transactional
+    public List<Trainer> getTrainersNotAssignedToTrainee(String traineeUsername) throws Exception {
+        if (traineeUsername == null || traineeUsername.isBlank()) {
+            throw new Exception("traineeUsername no puede ser nulo ni vacío");
+        }
+
+        if (traineeDao.getByUsername(traineeUsername).isEmpty()) {
+            throw new Exception("El trainee no existe en la base de datos");
+        }
+
+        return trainerDao.getTrainersNotAssignedToTrainee(traineeUsername)
+                .orElse(List.of());
     }
-
-
-
 }

@@ -1,77 +1,66 @@
 package com.mycompany.GymApp.DAO;
 
-import java.util.HashMap;
+
+
+import java.util.ArrayList;
 import java.util.Optional;
-import java.util.Map.Entry;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.DependsOn;
-import org.springframework.stereotype.Component;
-
+import org.springframework.stereotype.Repository;
 import com.mycompany.GymApp.model.users.Trainee;
+import com.mycompany.GymApp.model.users.Trainer;
+import com.mycompany.GymApp.model.users.User;
 
-@Component
-@DependsOn("traineeMemory")
-public class TraineeDao implements IDao<Trainee> {
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 
-   private HashMap<Long, Trainee> traineeMemory;
+@Repository
+public class TraineeDao {
 
-   @Override
-   public Trainee get(Long id) throws Exception {
-      if (!Optional.ofNullable(traineeMemory.get(id)).isPresent()) {
-         throw new Exception("Trainee con id " + id + "no se encuentra en la bd");
+   @PersistenceContext
+   private EntityManager entityManager;
+
+   public Optional<Trainee> get(Long id) {
+      return Optional.ofNullable(entityManager.find(Trainee.class, id));
+   }
+
+   public Optional<Trainee> getByUsername(String username) {
+      return entityManager
+            .createQuery("SELECT t FROM Trainee t INNER JOIN t.user u WHERE u.username = :username", Trainee.class)
+            .setParameter("username", username)
+            .getResultStream()
+            .findFirst();
+   }
+
+   public Trainee save(Trainee trainee) {
+      if (trainee.getId() == null) {
+         entityManager.persist(trainee);
       }
-      return traineeMemory.get(id);
+      return entityManager.merge(trainee);
    }
 
-   @Override
-   public Trainee save(Long id, Trainee object) throws Exception {
-      if (Optional.ofNullable(traineeMemory.get(id)).isPresent()) {
+   public void delete(String username) {
+      Trainee trainee = entityManager
+            .createQuery("SELECT t FROM Trainee t WHERE t.user.username = :username", Trainee.class)
+            .setParameter("username", username)
+            .getSingleResult();
 
-         throw new Exception("Trainee con id" + id + "ya creado en la bd");
+      User user = entityManager
+            .createQuery("SELECT u FROM User u WHERE u.username = :username", User.class)
+            .setParameter("username", username)
+            .getSingleResult();
 
+      for (Trainer trainer : new ArrayList<>(trainee.getTrainers())) {
+         trainer.getTrainees().remove(trainee);
       }
-      return traineeMemory.put(id, object);
+      trainee.getTrainers().clear();
+
+      entityManager.remove(trainee);
+      entityManager.remove(user);
    }
 
-   @Override
-   public void delete(Long id) throws Exception {
-      if (!Optional.ofNullable(traineeMemory.get(id)).isPresent()) {
-         throw new Exception("Trainee con id" + id + "no se encuentra en la bd");
-      }
-      traineeMemory.remove(id);
-   }
-
-   @Override
-   public Trainee update(Long id, Trainee object) throws Exception {
-      if (!Optional.ofNullable(traineeMemory.get(id)).isPresent()) {
-         throw new Exception("Trainee con id" + id + "no se encuentra en la bd");
-      }
-      return traineeMemory.get(id);
-   }
-
-   public boolean isUsernameSelected(String usernameToSearch) {
-      boolean isPresent = false;
-
-      for (Entry<Long, Trainee> trainee : traineeMemory.entrySet()) {
-         if (trainee.getValue().getUsername().equals(usernameToSearch)) {
-            isPresent = true;
-         }
-      }
-      return isPresent;
-   }
-
-   public Integer getTotalOfTrainee() {
-      return traineeMemory.size();
-   }
-
-   public HashMap<Long, Trainee> getTraineeMemory() {
-      return traineeMemory;
-   }
-
-   @Autowired
-   public void setTraineeMemory(HashMap<Long, Trainee> traineeMemory) {
-      this.traineeMemory = traineeMemory;
+   public Long getTotalOfUser() {
+      return entityManager
+            .createQuery("SELECT COUNT(*) FROM User", Long.class)
+            .getSingleResult();
    }
 
 }

@@ -1,7 +1,10 @@
 package com.mycompany.GymApp.service;
 
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.mycompany.GymApp.DAO.TraineeDao;
 import com.mycompany.GymApp.DTO.Mapper;
@@ -9,96 +12,86 @@ import com.mycompany.GymApp.DTO.TraineeDTO;
 import com.mycompany.GymApp.Logger.CrudLogger;
 import com.mycompany.GymApp.Utils.PasswordGenerator;
 import com.mycompany.GymApp.model.users.Trainee;
+import com.mycompany.GymApp.model.users.User;
 
 @Service
-public class TraineeService implements IService<TraineeDTO> {
+public class TraineeService {
 
     @Autowired
     private TraineeDao traineeDao;
 
     private static final CrudLogger logger = CrudLogger.of(TraineeService.class);
 
-    @Override
-    public TraineeDTO select(Long id) {
-        try {
-            Trainee t = traineeDao.get(id);
-            logger.selected(id);
-            return Mapper.toTraineeDTO(t);
+    @Transactional(readOnly = true)
+    public TraineeDTO selectByUsername(String username) throws Exception {
+        Optional<Trainee> traineeOptional = traineeDao.getByUsername(username);
 
-        } catch (Exception e) {
-            logger.notFound("select", id);
-
+        if (traineeOptional.isEmpty()) {
+            throw new Exception("Usuario no existe");
         }
-        return null;
+        Trainee traineeCreated = traineeOptional.get();
+        
+        logger.selected(traineeCreated.getId());
+
+        return Mapper.toTraineeDTO(traineeCreated);
     }
 
-    @Override
-    public void create(TraineeDTO traineeDTO) {
+    @Transactional
+    public TraineeDTO create(TraineeDTO traineeDTO) {
 
-        try {
-
-            Long idTrainee = (long) traineeDao.getTotalOfTrainee() +1;
-            String traineeUserName = traineeDTO.firstName() + "." + traineeDTO.lastName();
-            if (traineeDao.isUsernameSelected(traineeUserName)) {
-                traineeUserName = traineeUserName + traineeDao.getTotalOfTrainee();
-            }
-
-            // Creación del nuevo trainee que se guardará en la bd
-            Trainee newTrainee = new Trainee(
-                    idTrainee,
-                    traineeDTO.firstName(),
-                    traineeDTO.lastName(),
-                    traineeUserName,
-                    PasswordGenerator.generatePassword(10),
-                    false,
-                    traineeDTO.dateOfBirth(),
-                    traineeDTO.address());
-
-            traineeDao.save(idTrainee, newTrainee);
-            logger.created(idTrainee);
-        } catch (Exception e) {
-            logger.exceptionMessage(e);
-
+        String traineeUserName = traineeDTO.firstName() + "." + traineeDTO.lastName();
+        if (traineeDao.getByUsername(traineeUserName).isPresent()) {
+            traineeUserName = traineeUserName + traineeDao.getTotalOfUser();
         }
+        User newUser = new User(
+                traineeDTO.firstName(),
+                traineeDTO.lastName(),
+                traineeUserName,
+                PasswordGenerator.generatePassword(10),
+                false);
+
+        Trainee newTraine = new Trainee(
+                traineeDTO.dateOfBirth(),
+                traineeDTO.address(),
+                newUser);
+
+        Trainee newTrainee = traineeDao.save(newTraine);
+
+        logger.created(newTraine.getId());
+
+        return Mapper.toTraineeDTO(newTrainee);
     }
 
-    @Override
-    public TraineeDTO update(Long id, TraineeDTO traineeDTO) {
-        try {
-            Trainee traineeToUpdate = traineeDao.get(id);
+    @Transactional
+    public TraineeDTO logIn(String username, String password) throws Exception {
+        Optional<Trainee> traineeOptional = traineeDao.getByUsername(username);
 
-            traineeToUpdate.setFirstName(traineeDTO.firstName());
-            traineeToUpdate.setLastName(traineeDTO.lastName());
-            traineeToUpdate.setDatteOfBirth(traineeDTO.dateOfBirth());
-            traineeToUpdate.setAddress(traineeDTO.address());
-
-            traineeDao.update(id, traineeToUpdate);
-            logger.updated(id);
-            return Mapper.toTraineeDTO(traineeToUpdate);
-        } catch (Exception e) {
-            logger.exceptionMessage(e);
+        if (traineeOptional.isEmpty()) {
+            throw new Exception("Usuario o Contraseña Incorrecto");
+        } else if (!traineeOptional.get().getUser().getPassword().equals(password)) {
+            throw new Exception("Usuario o Contraseña Incorrecto");
         }
-        return null;
+        
+        return Mapper.toTraineeDTO(traineeOptional.get());
+
     }
 
-    @Override
-    public void delete(Long id) {
-        try {
-            traineeDao.delete(id);
-            logger.deleted(id);
-        } catch (Exception e) {
-            logger.exceptionMessage(e);
+    @Transactional
+    public void deleteByUsername(String username) throws Exception {
+        Optional<Trainee> traineeOptional = traineeDao.getByUsername(username);
 
+        if (traineeOptional.isEmpty()) {
+            throw new Exception("Usuario no existe");
         }
-    }
 
-    public TraineeDao getTraineeDao() {
-        return traineeDao;
+
+        traineeDao.delete(username);
+        logger.deleted(traineeOptional.get().getId());
     }
 
     public void setTraineeDao(TraineeDao traineeDao) {
         this.traineeDao = traineeDao;
     }
 
-    
+
 }

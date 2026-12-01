@@ -1,7 +1,10 @@
 package com.mycompany.GymApp.service;
 
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.mycompany.GymApp.DAO.TrainerDao;
 import com.mycompany.GymApp.DTO.Mapper;
@@ -9,95 +12,65 @@ import com.mycompany.GymApp.DTO.TrainerDTO;
 import com.mycompany.GymApp.Logger.CrudLogger;
 import com.mycompany.GymApp.Utils.PasswordGenerator;
 import com.mycompany.GymApp.model.users.Trainer;
+import com.mycompany.GymApp.model.users.User;
 
 @Service
-public class TrainerService implements IService<TrainerDTO> {
+public class TrainerService {
 
     @Autowired
     private TrainerDao trainerDao;
 
     private static final CrudLogger logger = CrudLogger.of(TrainerService.class);
 
-    @Override
-    public TrainerDTO select(Long id) {
-        try {
-            Trainer t = trainerDao.get(id);
-            logger.selected(id);
-            return Mapper.toTrainerDTO(t);
+    @Transactional(readOnly = true)
+    public TrainerDTO selectByUsername(String username) {
+        Optional<Trainer> traineeOptional = trainerDao.getByUsername(username);
 
-        } catch (Exception e) {
-            logger.notFound("select", id);
-
+        if (traineeOptional.isEmpty()) {
+            System.out.println("ESTOY VACÍO");
         }
-        return null;
+
+        Trainer selectedTrainer = traineeOptional.get();
+
+        logger.selected(selectedTrainer.getId());
+
+        return Mapper.toTrainerDTO(traineeOptional.get());
     }
 
-    @Override
-    public void create(TrainerDTO trainerDTO) {
-        try {
-            Long idTrainer = (long) trainerDao.getTotalOfTrainer();
-            String traineeUserName = trainerDTO.firstName() + "." + trainerDTO.lastName();
-            
-            if (trainerDao.isUsernameSelected(traineeUserName)) {
-                traineeUserName = traineeUserName + trainerDao.getTotalOfTrainer();
-            }
+    @Transactional
+    public TrainerDTO create(TrainerDTO traineeDTO) {
 
-            //Creación del nuevo trainerr que se guardará en la bd
-            Trainer newTrainee = new Trainer(
-                idTrainer,
-                trainerDTO.firstName(),
-                trainerDTO.lastName(),
+        String traineeUserName = traineeDTO.firstName() + "." + traineeDTO.lastName();
+        if (trainerDao.getByUsername(traineeUserName).isPresent()) {
+            traineeUserName = traineeUserName + trainerDao.getTotalOfUser();
+        }
+        User newUser = new User(
+                traineeDTO.firstName(),
+                traineeDTO.lastName(),
                 traineeUserName,
                 PasswordGenerator.generatePassword(10),
-                false,
-                trainerDTO.specialization()
-             );
+                false);
 
-            trainerDao.save(idTrainer, newTrainee);
-            logger.created(idTrainer);
-        } catch (Exception e) {
-            logger.exceptionMessage(e);
+        Trainer newTrainer = new Trainer(traineeDTO.specialization(), newUser);
+        Trainer createTrainer = trainerDao.save(newTrainer);
 
-        }
+        logger.created(createTrainer.getId());
+
+        return Mapper.toTrainerDTO(createTrainer);
     }
 
-    @Override
-    public TrainerDTO update(Long id, TrainerDTO trainerDTO) {
-        try {
-            Trainer trainerToUpdate = trainerDao.get(id);
-
-            trainerToUpdate.setFirstName(trainerDTO.firstName());
-            trainerToUpdate.setLastName(trainerDTO.lastName());
-            trainerToUpdate.setSpecialization(trainerDTO.specialization());
-
-            trainerDao.update(id, trainerToUpdate);
-            logger.updated(id);
-            return Mapper.toTrainerDTO(trainerToUpdate);
-        } catch (Exception e) {
-            logger.exceptionMessage(e);
+     @Transactional
+    public TrainerDTO logIn(String username, String password) throws Exception {
+        Optional<Trainer> trainerOptional = trainerDao.getByUsername(username);
+        
+        if (trainerOptional.isEmpty()) {
+            throw new Exception("Usuario o Contraseña Incorrecto");
+        } else if (!trainerOptional.get().getUser().getPassword().equals(password)) {
+            throw new Exception("Usuario o Contraseña Incorrecto");
         }
 
-        return null;
+        return Mapper.toTrainerDTO(trainerOptional.get());
+
     }
-
-    @Override
-    public void delete(Long id) {
-        try {
-            trainerDao.delete(id);
-            logger.deleted(id);
-        } catch (Exception e) {
-            logger.exceptionMessage(e);
-
-        }
-    }
-
-    public TrainerDao getTrainerDao() {
-        return trainerDao;
-    }
-
-    public void setTrainerDao(TrainerDao trainerDao) {
-        this.trainerDao = trainerDao;
-    }
-
 
 }

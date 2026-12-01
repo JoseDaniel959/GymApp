@@ -1,102 +1,49 @@
 package com.mycompany.GymApp.model.users;
-import static org.junit.jupiter.api.Assertions.*;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
 
 import java.time.LocalDate;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-// Adjust the package/imports to match your project (Trainee, User).
 class TraineeTest {
 
-    private static final Long USER_ID = 1L;
-    private static final String FIRST_NAME = "John";
-    private static final String LAST_NAME = "Doe";
-    private static final String USERNAME = "John.Doe";
-    private static final String PASSWORD = "secret123";
-    private static final Boolean IS_ACTIVE = true;
-    private static final LocalDate DATE_OF_BIRTH = LocalDate.of(1995, 5, 20);
-    private static final String ADDRESS = "123 Main Street";
+    @Test
+    void constructor_setsDateOfBirthAddressAndUser() {
+        User user = mock(User.class);
+        LocalDate dateOfBirth = LocalDate.of(1995, 5, 20);
 
-    private Trainee trainee;
+        Trainee trainee = new Trainee(dateOfBirth, "123 Main St", user);
 
-    @BeforeEach
-    void setUp() {
-        trainee = new Trainee(USER_ID, FIRST_NAME, LAST_NAME, USERNAME, PASSWORD,
-                IS_ACTIVE, DATE_OF_BIRTH, ADDRESS);
+        assertEquals(dateOfBirth, trainee.getDateOfBith());
+        assertEquals("123 Main St", trainee.getAddress());
+        assertSame(user, trainee.getUser());
     }
 
     @Test
-    @DisplayName("Constructor sets Trainee-specific fields")
-    void constructor_setsTraineeFields() {
-        assertEquals(DATE_OF_BIRTH, trainee.getDatteOfBirth());
-        assertEquals(ADDRESS, trainee.getAddress());
+    void newTrainee_hasNoIdAndEmptyLists() {
+        Trainee trainee = new Trainee(LocalDate.of(1995, 5, 20), "123 Main St", mock(User.class));
+
+        assertNull(trainee.getId());
+        assertTrue(trainee.getTrainers().isEmpty());
+        assertTrue(trainee.getTrainings().isEmpty());
     }
 
     @Test
-    @DisplayName("Constructor passes inherited fields to the parent class")
-    void constructor_setsInheritedFields() {
-        assertEquals(USER_ID, trainee.getUserId());
-        assertEquals(FIRST_NAME, trainee.getFirstName());
-        assertEquals(LAST_NAME, trainee.getLastName());
-        assertEquals(USERNAME, trainee.getUsername());
-        assertEquals(PASSWORD, trainee.getPassWord());
-        assertEquals(IS_ACTIVE, trainee.getIsActive());
-    }
-
-    @Test
-    @DisplayName("Trainee is an instance of User")
-    void trainee_isInstanceOfUser() {
-        assertInstanceOf(User.class, trainee);
-    }
-
-    @Test
-    @DisplayName("Constructor accepts null values without throwing")
-    void constructor_acceptsNulls() {
-        Trainee nullTrainee = new Trainee(null, null, null, null, null, null, null, null);
-
-        assertNull(nullTrainee.getUserId());
-        assertNull(nullTrainee.getFirstName());
-        assertNull(nullTrainee.getLastName());
-        assertNull(nullTrainee.getUsername());
-        assertNull(nullTrainee.getPassWord());
-        assertNull(nullTrainee.getIsActive());
-        assertNull(nullTrainee.getDatteOfBirth());
-        assertNull(nullTrainee.getAddress());
-    }
-
-    @Test
-    @DisplayName("setDateOfBirth updates the value")
-    void setDateOfBirth_updatesValue() {
+    void setters_updateValues() {
+        Trainee trainee = new Trainee(LocalDate.of(1995, 5, 20), "123 Main St", mock(User.class));
         LocalDate newDate = LocalDate.of(2000, 1, 1);
 
-        trainee.setDatteOfBirth(newDate);
-        assertEquals(newDate, trainee.getDatteOfBirth());
-    }
+        trainee.setId(1L);
+        trainee.setAddress("456 Oak Ave");
+        trainee.setDateOfBith(newDate);
 
-    @Test
-    @DisplayName("setAddress updates the value")
-    void setAddress_updatesValue() {
-        trainee.setAddress("456 Another Avenue");
-        assertEquals("456 Another Avenue", trainee.getAddress());
-    }
-
-    @Test
-    @DisplayName("Inherited setters update the values")
-    void inheritedSetters_updateValues() {
-        trainee.setUserId(2L);
-        trainee.setFirstName("Jane");
-        trainee.setLastName("Smith");
-        trainee.setUsername("Jane.Smith");
-        trainee.setPassWord("newPass");
-        trainee.setIsActive(false);
-
-        assertEquals(2L, trainee.getUserId());
-        assertEquals("Jane", trainee.getFirstName());
-        assertEquals("Smith", trainee.getLastName());
-        assertEquals("Jane.Smith", trainee.getUsername());
-        assertEquals("newPass", trainee.getPassWord());
-        assertEquals(false, trainee.getIsActive());
+        assertEquals(1L, trainee.getId());
+        assertEquals("456 Oak Ave", trainee.getAddress());
+        assertEquals(newDate, trainee.getDateOfBith());
     }
 }

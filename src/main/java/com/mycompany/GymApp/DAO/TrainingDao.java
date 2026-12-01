@@ -1,66 +1,87 @@
 package com.mycompany.GymApp.DAO;
 
-import java.util.HashMap;
+import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.DependsOn;
 import org.springframework.stereotype.Component;
 
 import com.mycompany.GymApp.model.Training;
+import com.mycompany.GymApp.model.TrainingType;
+
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 
 @Component
-@DependsOn("trainingMemory")
-public class TrainingDao implements IDao<Training> {
+public class TrainingDao {
 
-   private HashMap<Long, Training> trainingMemory;
+  @PersistenceContext
+  private EntityManager entityManager;
 
-   @Override
-   public Training get(Long id) throws Exception {
-      if (!Optional.ofNullable(trainingMemory.get(id)).isPresent()) {
-         throw new Exception("Training con id " + id + "no se encuentra en la bd");
-      }
-      return trainingMemory.get(id);
-   }
+  public Optional<TrainingType> getTrainingType(Long id) {
+    return Optional.ofNullable(entityManager.find(TrainingType.class, id));
+  }
 
-   @Override
-   public Training save(Long id, Training object) throws Exception {
-      if (Optional.ofNullable(trainingMemory.get(id)).isPresent()) {
-         throw new Exception("Training con id" + id + "ya creado en la bd");
-      }
+  public Optional<Training> addTraining(Training newTrainig) {
+    entityManager.persist(newTrainig);
+    System.out.println("soy el new trainng " + newTrainig.toString());
+    return Optional.ofNullable(newTrainig);
 
-      return trainingMemory.put(id, object);
-   }
+  }
 
-   @Override
-   public void delete(Long id) throws Exception {
-      if (!Optional.ofNullable(trainingMemory.get(id)).isPresent()) {
-         throw new Exception("Training con id" + id + "no se encuentra en la bd");
-      }
-      trainingMemory.remove(id);
-   }
+  public Optional<List<Training>> getTraineeTrainings(
+      String traineeUsername,
+      LocalDate fromDate,
+      LocalDate toDate,
+      String trainerUsername,
+      Long trainingTypeId) {
+    List<Training> result = entityManager.createQuery("""
+        SELECT t FROM Training t
+        INNER JOIN t.trainee te
+        INNER JOIN te.user traineeUser
+        INNER JOIN t.trainer tr
+        INNER JOIN tr.user trainerUser
+        WHERE traineeUser.username = :traineeUsername
+          AND t.trainingDate >= :fromDate
+          AND t.trainingDate <= :toDate
+          AND trainerUser.username = :trainerUsername
+          AND t.trainingType.id = :trainingTypeId
+        ORDER BY t.trainingDate DESC
+        """, Training.class)
+        .setParameter("traineeUsername", traineeUsername)
+        .setParameter("fromDate", fromDate)
+        .setParameter("toDate", toDate)
+        .setParameter("trainerUsername", trainerUsername)
+        .setParameter("trainingTypeId", trainingTypeId)
+        .getResultList();
 
-   @Override
-   public Training update(Long id, Training object) throws Exception {
-      if (!Optional.ofNullable(trainingMemory.get(id)).isPresent()) {
-         throw new Exception("Training con id" + id + "no se encuentra en la bd");
-      }
-      return trainingMemory.get(id);
-   }
+    return result.isEmpty() ? Optional.empty() : Optional.of(result);
+  }
 
-   public Integer getTotalOfTraining() {
-      return trainingMemory.size();
-   }
+  public Optional<List<Training>> getTrainerTrainings(
+      String trainerUsername,
+      LocalDate fromDate,
+      LocalDate toDate,
+      String traineeUsername) {
+    List<Training> result = entityManager.createQuery("""
+        SELECT t FROM Training t
+        INNER JOIN t.trainer tr
+        INNER JOIN tr.user trainerUser
+        INNER JOIN t.trainee te
+        INNER JOIN te.user traineeUser
+        WHERE trainerUser.username = :trainerUsername
+          AND t.trainingDate >= :fromDate
+          AND t.trainingDate <= :toDate
+          AND traineeUser.username = :traineeUsername
+        ORDER BY t.trainingDate DESC
+        """, Training.class)
+        .setParameter("trainerUsername", trainerUsername)
+        .setParameter("fromDate", fromDate)
+        .setParameter("toDate", toDate)
+        .setParameter("traineeUsername", traineeUsername)
+        .getResultList();
 
-   public HashMap<Long, Training> getTrainingMemory() {
-      return trainingMemory;
-   }
-
-   @Autowired 
-   public void setTrainingMemory(HashMap<Long, Training> trainingMemory) {
-      this.trainingMemory = trainingMemory;
-   }
-
-   
+    return result.isEmpty() ? Optional.empty() : Optional.of(result);
+  }
 
 }

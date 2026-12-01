@@ -1,60 +1,76 @@
 package com.mycompany.GymApp.model.users;
 
-public abstract class User {
-    private Long UserId;
-    private String FirstName;
-    private String LastName;
-    private String Username;
-    private String PassWord;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.GenerationType;
+
+@Entity
+@Table(name = "users")
+public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "first_name",nullable = false)
+    private String firstName;
+
+    @Column(name = "last_name", nullable = false)
+    private String lastName;
+
+    @Column(nullable = false, unique = true)
+    private String username;
+
+    @Column(nullable = false)
+    private String password;
+
+    @Column(name= "is_Active", nullable = false)
     private Boolean isActive;
 
-    public User(Long userId, String firstName, String lastName, String username, String passWord, Boolean isActive) {
-        UserId = userId;
-        FirstName = firstName;
-        LastName = lastName;
-        Username = username;
-        PassWord = passWord;
+    protected User() {
+    }
+
+    public User(String firstName, String lastName, String username, String password, Boolean isActive) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.username = username;
+        this.password = password;
         this.isActive = isActive;
     }
 
-    public Long getUserId() {
-        return UserId;
+    public Long getId() {
+        return id;
     }
 
-    public void setUserId(Long userId) {
-        UserId = userId;
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getFirstName() {
-        return FirstName;
+        return firstName;
     }
 
     public void setFirstName(String firstName) {
-        FirstName = firstName;
+        this.firstName = firstName;
     }
 
     public String getLastName() {
-        return LastName;
+        return lastName;
     }
 
     public void setLastName(String lastName) {
-        LastName = lastName;
+        this.lastName = lastName;
     }
 
     public String getUsername() {
-        return Username;
+        return username;
     }
 
     public void setUsername(String username) {
-        Username = username;
-    }
-
-    public String getPassWord() {
-        return PassWord;
-    }
-
-    public void setPassWord(String passWord) {
-        PassWord = passWord;
+        this.username = username;
     }
 
     public Boolean getIsActive() {
@@ -63,6 +79,14 @@ public abstract class User {
 
     public void setIsActive(Boolean isActive) {
         this.isActive = isActive;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 
 }
