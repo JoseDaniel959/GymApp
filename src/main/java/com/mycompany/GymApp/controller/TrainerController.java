@@ -1,0 +1,25 @@
+package com.mycompany.GymApp.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.mycompany.GymApp.DTO.TrainerDTO;
+import com.mycompany.GymApp.service.TrainerService;
+
+@RestController
+@RequestMapping(value = "/trainers")
+public class TrainerController {
+
+    @Autowired
+    private TrainerService trainerService;
+
+    @GetMapping("/{username}")
+    public ResponseEntity<TrainerDTO> getTrainerById(
+            @PathVariable("username") String username) throws Exception {
+        return ResponseEntity.ok(trainerService.selectByUsername(username));
+    }
+}
