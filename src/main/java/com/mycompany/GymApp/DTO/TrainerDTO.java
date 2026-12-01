@@ -8,5 +8,5 @@ public record TrainerDTO(
     String lastName,
     String username,
     Boolean isActive,
-    TrainingType specialization) implements IUserDTO {}
+    String specialization) implements IUserDTO {}
 
