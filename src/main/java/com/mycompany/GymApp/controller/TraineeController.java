@@ -10,6 +10,9 @@ import com.mycompany.GymApp.DTO.TraineeDTO;
 import com.mycompany.GymApp.service.TraineeService;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 @RestController
 @RequestMapping("/trainees")
@@ -23,4 +26,10 @@ public class TraineeController {
         @PathVariable("username") String username) throws Exception {
         return ResponseEntity.ok(traineeService.selectByUsername(username));
     }
+
+    @PostMapping("/register")
+    public ResponseEntity<TraineeDTO> traineeRegistration(@RequestBody TraineeDTO traineeDTO) throws Exception {
+        return  ResponseEntity.ok(traineeService.create(traineeDTO));
+    }
+    
 }
