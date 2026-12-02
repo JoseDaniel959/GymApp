@@ -39,23 +39,22 @@ public class Mapper {
     }
 
     // public static User toUser(UserDTO userDTO){
-    //     return new User(
-    //         userDTO.firstName(),
-    //          userDTO.lastName(),
-    //          userDTO.username(),
-    //          userDTO.pass, null)
+    // return new User(
+    // userDTO.firstName(),
+    // userDTO.lastName(),
+    // userDTO.username(),
+    // userDTO.pass, null)
     // }
 
-     public static TrainingDTO toTrainingDTO(Training training){
-     return new TrainingDTO(
-     training.getId(),
-     training.getTrainee().getId(),
-     training.getTrainer().getId(),
-     training.getTrainingName(),
-     training.getTrainingType(),
-     training.getTrainingDate(),
-     training.getTrainingDuration()
-     );
-     }
+    public static TrainingDTO toTrainingDTO(Training training) {
+        return new TrainingDTO(
+                training.getId(),
+                training.getTrainee().getId(),
+                training.getTrainer().getId(),
+                training.getTrainingName(),
+                training.getTrainingType().getId(),
+                training.getTrainingDate(),
+                training.getTrainingDuration());
+    }
 
 }

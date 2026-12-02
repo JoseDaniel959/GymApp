@@ -41,7 +41,7 @@ public class TrainingService {
     private static final CrudLogger logger = CrudLogger.of(TrainingService.class);
 
     @Transactional
-    public TrainingDTO addTraining(TrainingRequestDTO trainingRequestDTO) throws Exception {
+    public TrainingDTO addTraining(TrainingDTO trainingRequestDTO) throws Exception {
         Optional<Trainee> traineeOptional = traineeDao.get(trainingRequestDTO.traineeId());
         Optional<Trainer> trainerOptional = trainerDao.get(trainingRequestDTO.trainerId());
         Optional<TrainingType> trainingTypeOptional = trainingDao.getTrainingType(trainingRequestDTO.trainingType());
