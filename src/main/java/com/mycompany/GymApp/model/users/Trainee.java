@@ -92,6 +92,14 @@ public class Trainee {
         return trainings;
     }
 
+    public LocalDate getDateOfBirth() {
+        return dateOfBirth;
+    }
+
+    public void setDateOfBirth(LocalDate dateOfBirth) {
+        this.dateOfBirth = dateOfBirth;
+    }
+
     public void setTrainings(List<Training> trainings) {
         this.trainings = trainings;
     }
