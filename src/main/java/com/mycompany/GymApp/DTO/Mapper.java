@@ -25,7 +25,7 @@ public class Mapper {
                 trainer.getUser().getLastName(),
                 trainer.getUser().getUsername(),
                 trainer.getUser().getIsActive(),
-                trainer.getSpecialization().getTrainingTypeName());
+                trainer.getSpecialization().getId());
 
     }
 
