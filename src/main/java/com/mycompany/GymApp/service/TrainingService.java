@@ -1,17 +1,14 @@
 package com.mycompany.GymApp.service;
 
-import com.mycompany.GymApp.service.TraineeService;
 
 import jakarta.transaction.Transactional;
 
 import java.util.List;
 import java.util.Optional;
 
-import org.hibernate.internal.build.AllowSysOut;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.mycompany.GymApp.DAO.IDao;
 import com.mycompany.GymApp.DAO.TraineeDao;
 import com.mycompany.GymApp.DAO.TrainerDao;
 import com.mycompany.GymApp.DAO.TrainingDao;
@@ -19,7 +16,6 @@ import com.mycompany.GymApp.DTO.Mapper;
 import com.mycompany.GymApp.DTO.TrainingDTO;
 import com.mycompany.GymApp.DTO.Requests.Training.TraineeTrainingsCriteriaRequestDTO;
 import com.mycompany.GymApp.DTO.Requests.Training.TrainerTrainingCriteriaRequestDTO;
-import com.mycompany.GymApp.DTO.Requests.Training.TrainingRequestDTO;
 import com.mycompany.GymApp.Logger.CrudLogger;
 import com.mycompany.GymApp.model.Training;
 import com.mycompany.GymApp.model.TrainingType;
@@ -27,7 +23,7 @@ import com.mycompany.GymApp.model.users.Trainee;
 import com.mycompany.GymApp.model.users.Trainer;
 
 @Service
-public class TrainingService {
+public class TrainingService{
 
     @Autowired
     private TrainingDao trainingDao;

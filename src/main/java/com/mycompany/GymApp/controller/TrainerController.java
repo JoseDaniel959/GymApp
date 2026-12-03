@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -29,4 +30,10 @@ public class TrainerController {
     public ResponseEntity<TrainerDTO> trainerRegistration(@RequestBody TrainerDTO trainerDTO) throws Exception {
         return ResponseEntity.ok(trainerService.create(trainerDTO));
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<TrainerDTO> updateTrainee(@PathVariable("id") Long id, @RequestBody TrainerDTO trainerDTO) {
+        return ResponseEntity.ok(trainerService.update(id, trainerDTO));
+    }
+
 }

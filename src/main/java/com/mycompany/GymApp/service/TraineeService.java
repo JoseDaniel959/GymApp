@@ -97,6 +97,9 @@ public class TraineeService {
         Trainee trainee = traineeDao.get(traineeDTO.id())
                 .orElseThrow(() -> new IllegalArgumentException("Trainee not found: " + traineeDTO.id()));
 
+        User user = trainee.getUser();
+        user.setFirstName(traineeDTO.firstName());
+        user.setLastName(traineeDTO.lastName());
         trainee.setAddress(traineeDTO.address());
         trainee.setDateOfBirth(traineeDTO.dateOfBirth());
 

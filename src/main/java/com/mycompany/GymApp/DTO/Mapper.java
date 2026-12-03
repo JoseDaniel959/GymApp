@@ -26,8 +26,8 @@ public class Mapper {
                 trainer.getUser().getUsername(),
                 trainer.getUser().getIsActive(),
                 trainer.getSpecialization().getId());
-
     }
+
 
     public static UserDTO toUserDTO(User user) {
         return new UserDTO(

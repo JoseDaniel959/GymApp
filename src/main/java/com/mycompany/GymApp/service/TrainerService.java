@@ -82,4 +82,21 @@ public class TrainerService {
 
     }
 
+    @Transactional
+    public TrainerDTO update(Long id, TrainerDTO trainerDTO) {
+        Trainer trainer = trainerDao.get(id)
+                .orElseThrow(() -> new IllegalArgumentException("Trainer not found: " + trainerDTO.id()));
+
+        TrainingType specialization = trainingTypeDao.findById(trainerDTO.specialization())
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Training type not found: " + trainerDTO.specialization()));
+
+        User user = trainer.getUser();
+        user.setFirstName(trainerDTO.firstName());
+        user.setLastName(trainerDTO.lastName());
+        trainer.setSpecialization(specialization);
+
+        return Mapper.toTrainerDTO(trainer);
+    }
+
 }
