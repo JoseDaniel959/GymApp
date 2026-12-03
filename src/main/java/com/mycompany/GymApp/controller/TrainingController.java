@@ -11,6 +11,9 @@ import com.mycompany.GymApp.DTO.TrainingDTO;
 import com.mycompany.GymApp.DTO.Requests.Training.TraineeTrainingsCriteriaRequestDTO;
 import com.mycompany.GymApp.DTO.Requests.Training.TrainerTrainingCriteriaRequestDTO;
 import com.mycompany.GymApp.service.TrainingService;
+
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,7 +25,7 @@ public class TrainingController {
     private TrainingService trainingService;
 
     @PostMapping
-    public ResponseEntity<TrainingDTO> addTraining(@RequestBody TrainingDTO trainingDTO) throws Exception {
+    public ResponseEntity<TrainingDTO> addTraining(@RequestBody @Valid TrainingDTO trainingDTO) throws Exception {
         return ResponseEntity.ok(trainingService.addTraining(trainingDTO));
     }
 

@@ -39,13 +39,6 @@ public class Mapper {
                 user.getIsActive());
     }
 
-    // public static User toUser(UserDTO userDTO){
-    // return new User(
-    // userDTO.firstName(),
-    // userDTO.lastName(),
-    // userDTO.username(),
-    // userDTO.pass, null)
-    // }
 
     public static TrainingDTO toTrainingDTO(Training training) {
         return new TrainingDTO(

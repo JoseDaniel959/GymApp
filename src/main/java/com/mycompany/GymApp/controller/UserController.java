@@ -9,6 +9,8 @@ import com.mycompany.GymApp.DTO.Requests.User.ChangePasswordRequestDTO;
 import com.mycompany.GymApp.DTO.Requests.User.LogInRequestDTO;
 import com.mycompany.GymApp.service.UserService;
 
+import jakarta.validation.Valid;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,17 +28,17 @@ public class UserController {
     UserService userService;
 
     @GetMapping("/login")
-    public ResponseEntity<UserDTO> logIn(@RequestBody  LogInRequestDTO logInRequestDTO) throws Exception {
+    public ResponseEntity<UserDTO> logIn(@Valid @RequestBody  LogInRequestDTO logInRequestDTO) throws Exception {
         return ResponseEntity.ok(userService.logIn(logInRequestDTO));
     }
 
     @PutMapping("/change-password")
-    public ResponseEntity<UserDTO> changePassword(@RequestBody ChangePasswordRequestDTO changePasswordRequestDTO) throws Exception{
+    public ResponseEntity<UserDTO> changePassword(@Valid @RequestBody ChangePasswordRequestDTO changePasswordRequestDTO) throws Exception{
         return ResponseEntity.ok(userService.changePassWord(changePasswordRequestDTO));
     }
     
     @PatchMapping("/change-active-status")
-    public ResponseEntity<UserDTO> changeActiveStatus(@RequestBody ChangeActiveStatusDTO changeActiveStatusDTO ) throws Exception{
+    public ResponseEntity<UserDTO> changeActiveStatus(@RequestBody @Valid ChangeActiveStatusDTO changeActiveStatusDTO ) throws Exception{
         return ResponseEntity.ok(userService.changeActiveStatusUser(changeActiveStatusDTO));
 
     }

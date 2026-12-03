@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.mycompany.GymApp.DTO.TrainerDTO;
 import com.mycompany.GymApp.service.TrainerService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping(value = "/trainers")
 public class TrainerController {
@@ -27,12 +29,12 @@ public class TrainerController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<TrainerDTO> trainerRegistration(@RequestBody TrainerDTO trainerDTO) throws Exception {
+    public ResponseEntity<TrainerDTO> trainerRegistration(@Valid @RequestBody TrainerDTO trainerDTO) throws Exception {
         return ResponseEntity.ok(trainerService.create(trainerDTO));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<TrainerDTO> updateTrainee(@PathVariable("id") Long id, @RequestBody TrainerDTO trainerDTO) {
+    public ResponseEntity<TrainerDTO> updateTrainee(@PathVariable("id") Long id, @Valid @RequestBody TrainerDTO trainerDTO) {
         return ResponseEntity.ok(trainerService.update(id, trainerDTO));
     }
 

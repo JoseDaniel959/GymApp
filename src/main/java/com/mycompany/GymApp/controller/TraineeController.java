@@ -1,6 +1,9 @@
 package com.mycompany.GymApp.controller;
 
 import com.mycompany.GymApp.service.TrainerService;
+
+import jakarta.validation.Valid;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -34,12 +37,12 @@ public class TraineeController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<TraineeDTO> traineeRegistration(@RequestBody TraineeDTO traineeDTO) throws Exception {
+    public ResponseEntity<TraineeDTO> traineeRegistration(@Valid @RequestBody TraineeDTO traineeDTO) throws Exception {
         return  ResponseEntity.ok(traineeService.create(traineeDTO));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<TraineeDTO> updateTrainee(@PathVariable("id") Long id, @RequestBody TraineeDTO traineeDTO) {
+    public ResponseEntity<TraineeDTO> updateTrainee(@PathVariable("id") Long id, @Valid @RequestBody TraineeDTO traineeDTO) {
         return ResponseEntity.ok(traineeService.update(id,traineeDTO));
     }
 
