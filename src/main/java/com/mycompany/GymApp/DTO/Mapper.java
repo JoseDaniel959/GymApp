@@ -1,6 +1,7 @@
 package com.mycompany.GymApp.DTO;
 
 import com.mycompany.GymApp.model.Training;
+import com.mycompany.GymApp.model.TrainingType;
 import com.mycompany.GymApp.model.users.Trainee;
 import com.mycompany.GymApp.model.users.Trainer;
 import com.mycompany.GymApp.model.users.User;
@@ -56,5 +57,9 @@ public class Mapper {
                 training.getTrainingDate(),
                 training.getTrainingDuration());
     }
+
+    public static TrainingTypeDTO toTrainingTypeDTO(TrainingType trainingType){
+        return new TrainingTypeDTO(trainingType.getId(), trainingType.getTrainingTypeName());
+    } 
 
 }
