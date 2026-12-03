@@ -1,10 +1,10 @@
 package com.mycompany.GymApp.service;
 
-
 import jakarta.transaction.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -23,7 +23,7 @@ import com.mycompany.GymApp.model.users.Trainee;
 import com.mycompany.GymApp.model.users.Trainer;
 
 @Service
-public class TrainingService{
+public class TrainingService {
 
     @Autowired
     private TrainingDao trainingDao;
@@ -62,7 +62,8 @@ public class TrainingService{
     }
 
     @Transactional
-    public List<Training> getTraineeTrainingByCriteria(TraineeTrainingsCriteriaRequestDTO criteria) throws Exception {
+    public List<TrainingDTO> getTraineeTrainingByCriteria(TraineeTrainingsCriteriaRequestDTO criteria)
+            throws Exception {
         if (criteria == null) {
             throw new Exception("Los criterios no pueden ser nulos");
         }
@@ -89,17 +90,26 @@ public class TrainingService{
             throw new Exception("El trainee no existe en la base de datos");
         }
 
-        return trainingDao.getTraineeTrainings(
+        Optional<List<Training>> trainingList = trainingDao.getTraineeTrainings(
                 criteria.username(),
                 criteria.fromDate(),
                 criteria.toDate(),
                 criteria.trainerUsername(),
-                criteria.trainingType())
-                .orElseThrow(() -> new Exception("No se encontraron trainings con los criterios dados"));
+                criteria.trainingType());
+
+        if (trainingList.isEmpty()) {
+            new Exception("No se encontraron trainings con los criterios dados");
+        }
+
+        return trainingList
+                .get()
+                .stream()
+                .map(Mapper::toTrainingDTO)
+                .collect(Collectors.toList());
     }
 
     @Transactional
-    public List<Training> getTrainerTrainingByCriteria(TrainerTrainingCriteriaRequestDTO criteria) throws Exception {
+    public List<TrainingDTO> getTrainerTrainingByCriteria(TrainerTrainingCriteriaRequestDTO criteria) throws Exception {
         if (criteria == null) {
             throw new Exception("Los criterios no pueden ser nulos");
         }
@@ -123,12 +133,23 @@ public class TrainingService{
             throw new Exception("El trainer no existe en la base de datos");
         }
 
-        return trainingDao.getTrainerTrainings(
+        Optional<List<Training>> trainingList = trainingDao.getTrainerTrainings(
                 criteria.username(),
                 criteria.fromDate(),
                 criteria.toDate(),
-                criteria.traineeUsername())
-                .orElseThrow(() -> new Exception("No se encontraron trainings con los criterios dados"));
+                criteria.traineeUsername());
+
+        if (trainingList.isEmpty()) {
+            new Exception("No se encontraron trainings con los criterios dados");
+        }
+
+
+
+        return trainingList
+        .get()
+        .stream()
+        .map(Mapper::toTrainingDTO)
+        .toList();
     }
 
     @Transactional
