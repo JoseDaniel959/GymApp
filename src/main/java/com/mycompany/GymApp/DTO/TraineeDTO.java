@@ -20,7 +20,6 @@ public record TraineeDTO(
     @Size(max = 100, message = "El apellido no puede superar 100 caracteres")
     String lastName,
 
-    @NotBlank 
     @Size(max = 255, message = "El username no puede superar 255 caracteres")
     String username,
 
