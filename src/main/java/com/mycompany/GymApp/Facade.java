@@ -10,9 +10,9 @@ import com.mycompany.GymApp.service.TrainingService;
 
 @Component 
 public class Facade {
-    TraineeService traineeService;
-    TrainerService trainerService;
-    TrainingService trainingService;
+    private TraineeService traineeService;
+    private TrainerService trainerService;
+    private TrainingService trainingService;
     
     @Autowired 
     public Facade(TraineeService traineeService, TrainerService trainerService, TrainingService trainingService) {
