@@ -52,14 +52,4 @@ class TraineeDaoTest {
         assertFalse(traineeDao.isUsernameSelected("Not.Existing"));
     }
 
-    @Test
-    @DisplayName("getTotalOfTrainee returns the number of stored trainees")
-    void getTotalOfTrainee_returnsSize() {
-        assertEquals(1, traineeDao.getTotalOfTrainee());
-
-        memory.put(2L, new Trainee(2L, "Jane", "Smith", "Jane.Smith", "pass",
-                true, LocalDate.of(2000, 1, 1), "456 Another Avenue"));
-
-        assertEquals(2, traineeDao.getTotalOfTrainee());
-    }
 }

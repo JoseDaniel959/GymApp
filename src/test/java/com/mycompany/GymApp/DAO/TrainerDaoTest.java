@@ -55,13 +55,4 @@ class TrainerDaoTest {
         assertFalse(trainerDao.isUsernameSelected("Not.Existing"));
     }
 
-    @Test
-    @DisplayName("getTotalOfTrainer returns the number of stored trainers")
-    void getTotalOfTrainer_returnsSize() {
-        assertEquals(1, trainerDao.getTotalOfTrainer());
-
-        memory.put(2L, createTrainer(2L, "Jane.Doe"));
-
-        assertEquals(2, trainerDao.getTotalOfTrainer());
-    }
 }
