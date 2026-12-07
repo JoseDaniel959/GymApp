@@ -1,9 +1,10 @@
 package com.mycompany.GymApp.DAO;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Map.Entry;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.DependsOn;
 import org.springframework.stereotype.Component;
@@ -48,8 +49,14 @@ public class TrainerDao implements IDao<Trainer> {
       return trainerMemory.get(id);
    }
 
-   public Integer getTotalOfTrainer() {
-      return trainerMemory.size();
+   public Collection<Trainer> getAllTrainerValues(){
+      return trainerMemory.values();
+   }
+   
+
+   public Long getLasKeyValue() {
+      List<Long> keyList = trainerMemory.keySet().stream().map(L -> L).toList();
+      return keyList.getLast();
    }
 
    public boolean isUsernameSelected(String usernameToSearch) {

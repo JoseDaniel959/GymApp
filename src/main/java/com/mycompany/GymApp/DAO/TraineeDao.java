@@ -1,5 +1,7 @@
 package com.mycompany.GymApp.DAO;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Map.Entry;
@@ -61,8 +63,13 @@ public class TraineeDao implements IDao<Trainee> {
       return isPresent;
    }
 
-   public Integer getTotalOfTrainee() {
-      return traineeMemory.size();
+   public Collection<Trainee> getAllTrainerValues() {
+      return traineeMemory.values();
+   }
+
+   public Long getLasKeyValue() {
+      List<Long> keyList = traineeMemory.keySet().stream().map(L -> L).toList();
+      return keyList.getLast();
    }
 
    public Map<Long, Trainee> getTraineeMemory() {
