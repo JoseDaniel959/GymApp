@@ -8,6 +8,7 @@ import com.mycompany.GymApp.DTO.Mapper;
 import com.mycompany.GymApp.DTO.TraineeDTO;
 import com.mycompany.GymApp.Logger.CrudLogger;
 import com.mycompany.GymApp.Utils.PasswordGenerator;
+import com.mycompany.GymApp.Utils.UserNameGenerator;
 import com.mycompany.GymApp.model.users.Trainee;
 
 @Service
@@ -38,7 +39,7 @@ public class TraineeService implements IService<TraineeDTO> {
         try {
 
             Long idTrainee = (long) traineeDao.getTotalOfTrainee() +1;
-            String traineeUserName = traineeDTO.firstName() + "." + traineeDTO.lastName();
+            String traineeUserName = UserNameGenerator.generate(traineeDTO.firstName(), traineeDTO.lastName());
             if (traineeDao.isUsernameSelected(traineeUserName)) {
                 traineeUserName = traineeUserName + traineeDao.getTotalOfTrainee();
             }
