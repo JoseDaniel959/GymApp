@@ -14,7 +14,7 @@ public class Trainee extends User {
         this.Address = address;
     }
 
-    public LocalDate getDatteOfBirth() {
+    public LocalDate getDateOfBirth() {
         return DateOfBirth;
     }
 

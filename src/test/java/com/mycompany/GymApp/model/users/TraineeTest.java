@@ -31,7 +31,7 @@ class TraineeTest {
     @Test
     @DisplayName("Constructor sets Trainee-specific fields")
     void constructor_setsTraineeFields() {
-        assertEquals(DATE_OF_BIRTH, trainee.getDatteOfBirth());
+        assertEquals(DATE_OF_BIRTH, trainee.getDateOfBirth());
         assertEquals(ADDRESS, trainee.getAddress());
     }
 
@@ -63,7 +63,7 @@ class TraineeTest {
         assertNull(nullTrainee.getUsername());
         assertNull(nullTrainee.getPassword());
         assertFalse(nullTrainee.getIsActive());
-        assertNull(nullTrainee.getDatteOfBirth());
+        assertNull(nullTrainee.getDateOfBirth());
         assertNull(nullTrainee.getAddress());
     }
 
@@ -73,7 +73,7 @@ class TraineeTest {
         LocalDate newDate = LocalDate.of(2000, 1, 1);
 
         trainee.setDatteOfBirth(newDate);
-        assertEquals(newDate, trainee.getDatteOfBirth());
+        assertEquals(newDate, trainee.getDateOfBirth());
     }
 
     @Test

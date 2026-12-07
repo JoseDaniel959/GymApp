@@ -10,7 +10,7 @@ public class Mapper {
         return new TraineeDTO(
             trainee.getFirstName(),
             trainee.getLastName(),
-            trainee.getDatteOfBirth(),
+            trainee.getDateOfBirth(),
             trainee.getAddress());
     }
 
