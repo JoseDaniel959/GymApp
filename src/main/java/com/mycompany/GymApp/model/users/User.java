@@ -57,7 +57,7 @@ public abstract class User {
         this.password = passWord;
     }
 
-    public Boolean getIsActive() {
+    public boolean getIsActive() {
         return isActive;
     }
 
