@@ -38,11 +38,10 @@ public class TraineeService implements IService<TraineeDTO> {
 
         try {
 
-            Long idTrainee = (long) traineeDao.getTotalOfTrainee() +1;
-            String traineeUserName = UserNameGenerator.generate(traineeDTO.firstName(), traineeDTO.lastName());
-            if (traineeDao.isUsernameSelected(traineeUserName)) {
-                traineeUserName = traineeUserName + traineeDao.getTotalOfTrainee();
-            }
+            Long idTrainee = (long) traineeDao.getLasKeyValue() + 1 ;
+           
+            String traineeUserName = UserNameGenerator.generateUnique(traineeDTO.firstName(), traineeDTO.lastName(), traineeDao.getAllTrainerValues());
+       
 
             // Creación del nuevo trainee que se guardará en la bd
             Trainee newTrainee = new Trainee(

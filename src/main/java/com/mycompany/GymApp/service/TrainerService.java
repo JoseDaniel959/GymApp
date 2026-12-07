@@ -36,13 +36,9 @@ public class TrainerService implements IService<TrainerDTO> {
     @Override
     public void create(TrainerDTO trainerDTO) {
         try {
-            Long idTrainer = (long) trainerDao.getTotalOfTrainer();
-            String traineeUserName = UserNameGenerator.generate(trainerDTO.firstName(), trainerDTO.lastName());
+            Long idTrainer = (long) trainerDao.getLasKeyValue() + 1;
+            String traineeUserName = UserNameGenerator.generateUnique(trainerDTO.firstName(), trainerDTO.lastName(), trainerDao.getAllTrainerValues());
             
-            if (trainerDao.isUsernameSelected(traineeUserName)) {
-                traineeUserName = traineeUserName + trainerDao.getTotalOfTrainer();
-            }
-
             //Creación del nuevo trainerr que se guardará en la bd
             Trainer newTrainee = new Trainer(
                 idTrainer,
