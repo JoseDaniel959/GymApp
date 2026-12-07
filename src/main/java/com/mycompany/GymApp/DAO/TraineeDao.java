@@ -1,6 +1,6 @@
 package com.mycompany.GymApp.DAO;
 
-import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Map.Entry;
 
@@ -14,7 +14,7 @@ import com.mycompany.GymApp.model.users.Trainee;
 @DependsOn("traineeMemory")
 public class TraineeDao implements IDao<Trainee> {
 
-   private HashMap<Long, Trainee> traineeMemory;
+   private Map<Long, Trainee> traineeMemory;
 
    @Override
    public Trainee get(Long id) throws Exception {
@@ -65,12 +65,12 @@ public class TraineeDao implements IDao<Trainee> {
       return traineeMemory.size();
    }
 
-   public HashMap<Long, Trainee> getTraineeMemory() {
+   public Map<Long, Trainee> getTraineeMemory() {
       return traineeMemory;
    }
 
    @Autowired
-   public void setTraineeMemory(HashMap<Long, Trainee> traineeMemory) {
+   public void setTraineeMemory(Map<Long, Trainee> traineeMemory) {
       this.traineeMemory = traineeMemory;
    }
 

@@ -1,6 +1,6 @@
 package com.mycompany.GymApp.DAO;
 
-import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,7 +13,7 @@ import com.mycompany.GymApp.model.Training;
 @DependsOn("trainingMemory")
 public class TrainingDao implements IDao<Training> {
 
-   private HashMap<Long, Training> trainingMemory;
+   private Map<Long, Training> trainingMemory;
 
    @Override
    public Training get(Long id) throws Exception {
@@ -52,12 +52,12 @@ public class TrainingDao implements IDao<Training> {
       return trainingMemory.size();
    }
 
-   public HashMap<Long, Training> getTrainingMemory() {
+   public Map<Long, Training> getTrainingMemory() {
       return trainingMemory;
    }
 
    @Autowired 
-   public void setTrainingMemory(HashMap<Long, Training> trainingMemory) {
+   public void setTrainingMemory(Map<Long, Training> trainingMemory) {
       this.trainingMemory = trainingMemory;
    }
 

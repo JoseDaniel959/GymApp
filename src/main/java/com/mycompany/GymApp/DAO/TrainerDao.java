@@ -1,6 +1,6 @@
 package com.mycompany.GymApp.DAO;
 
-import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Map.Entry;
 
@@ -13,7 +13,7 @@ import com.mycompany.GymApp.model.users.Trainer;
 @DependsOn("trainerMemory")
 public class TrainerDao implements IDao<Trainer> {
 
-   private HashMap<Long, Trainer> trainerMemory;
+   private Map<Long, Trainer> trainerMemory;
 
    @Override
    public Trainer get(Long id) throws Exception {
@@ -63,12 +63,12 @@ public class TrainerDao implements IDao<Trainer> {
       return isPresent;
    }
 
-   public HashMap<Long, Trainer> getTrainerMemory() {
+   public Map<Long, Trainer> getTrainerMemory() {
       return trainerMemory;
    }
 
    @Autowired
-   public void setTrainerMemory(HashMap<Long, Trainer> trainerMemory) {
+   public void setTrainerMemory(Map<Long, Trainer> trainerMemory) {
       this.trainerMemory = trainerMemory;
    }
 

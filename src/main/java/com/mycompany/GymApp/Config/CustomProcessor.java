@@ -3,7 +3,7 @@ package com.mycompany.GymApp.Config;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
+import java.util.Map;
 
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.config.BeanPostProcessor;
@@ -49,13 +49,13 @@ public class CustomProcessor implements BeanPostProcessor {
             new Training(11L, 3L, 3L, "Sofia Reyes", TrainingType.CARDIO, LocalDate.parse("2025-03-18"), 45L),
             new Training(12L, 4L, 2L, "Marcus Cole", TrainingType.STRENGTH, LocalDate.parse("2025-03-19"), 60L)));
 
-    public <T extends User> void initUserMemory(HashMap<Long, T> mapBean, ArrayList<T> dataArray) {
+    public <T extends User> void initUserMemory(Map<Long, T> mapBean, ArrayList<T> dataArray) {
         for (T t : dataArray) {
             mapBean.put(t.getUserId(), t);
         }
     }
 
-    public void initTrainigMemory(HashMap<Long, Training> mapBean, ArrayList<Training> dataArray) {
+    public void initTrainigMemory(Map<Long, Training> mapBean, ArrayList<Training> dataArray) {
         for (Training training : dataArray) {
 
             mapBean.put(training.getTrainingId(), training);
@@ -64,12 +64,12 @@ public class CustomProcessor implements BeanPostProcessor {
 
     public Object postProcessBeforeInitialization(Object bean, String beanName) throws BeansException {
         if (beanName.equals("traineeMemory"))
-            initUserMemory((HashMap<Long, Trainee>) bean, traineeArray);
+            initUserMemory((Map<Long, Trainee>) bean, traineeArray);
         else if (beanName.equals("trainerMemory")) {
-            initUserMemory((HashMap<Long, Trainer>) bean, trainerArray);
+            initUserMemory((Map<Long, Trainer>) bean, trainerArray);
 
         } else if (beanName.equals("trainingMemory"))
-            initTrainigMemory((HashMap<Long, Training>) bean, trainingArray);
+            initTrainigMemory((Map<Long, Training>) bean, trainingArray);
 
         return bean;
     }
