@@ -1,4 +1,5 @@
 package com.mycompany.GymApp.model.users;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
@@ -41,7 +42,7 @@ class TraineeTest {
         assertEquals(FIRST_NAME, trainee.getFirstName());
         assertEquals(LAST_NAME, trainee.getLastName());
         assertEquals(USERNAME, trainee.getUsername());
-        assertEquals(PASSWORD, trainee.getPassWord());
+        assertEquals(PASSWORD, trainee.getPassword());
         assertEquals(IS_ACTIVE, trainee.getIsActive());
     }
 
@@ -54,14 +55,14 @@ class TraineeTest {
     @Test
     @DisplayName("Constructor accepts null values without throwing")
     void constructor_acceptsNulls() {
-        Trainee nullTrainee = new Trainee(null, null, null, null, null, null, null, null);
+        Trainee nullTrainee = new Trainee(null, null, null, null, null, false, null, null);
 
         assertNull(nullTrainee.getUserId());
         assertNull(nullTrainee.getFirstName());
         assertNull(nullTrainee.getLastName());
         assertNull(nullTrainee.getUsername());
-        assertNull(nullTrainee.getPassWord());
-        assertNull(nullTrainee.getIsActive());
+        assertNull(nullTrainee.getPassword());
+        assertFalse(nullTrainee.getIsActive());
         assertNull(nullTrainee.getDatteOfBirth());
         assertNull(nullTrainee.getAddress());
     }
@@ -89,14 +90,14 @@ class TraineeTest {
         trainee.setFirstName("Jane");
         trainee.setLastName("Smith");
         trainee.setUsername("Jane.Smith");
-        trainee.setPassWord("newPass");
+        trainee.setPassword("newPass");
         trainee.setIsActive(false);
 
         assertEquals(2L, trainee.getUserId());
         assertEquals("Jane", trainee.getFirstName());
         assertEquals("Smith", trainee.getLastName());
         assertEquals("Jane.Smith", trainee.getUsername());
-        assertEquals("newPass", trainee.getPassWord());
+        assertEquals("newPass", trainee.getPassword());
         assertEquals(false, trainee.getIsActive());
     }
 }
