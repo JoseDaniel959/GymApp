@@ -33,8 +33,7 @@ public class Trainee extends User {
     @Override
     public String toString() {
         return "Trainee [DateOfBirth=" + DateOfBirth + ", Address=" + Address + ", getUserId()=" + getUserId()
-                + ", getFirstName()=" + getFirstName() + ", getLastName()=" + getLastName() + ", getPassWord()="
-                + getPassWord() + ", getIsActive()=" + getIsActive() + "]";
+                + ", getFirstName()=" + getFirstName() + ", getLastName()=" + getLastName() + ", getIsActive()=" + getIsActive() + "]";
     }
 
 }
