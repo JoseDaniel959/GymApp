@@ -27,11 +27,11 @@ public class CustomProcessor implements BeanPostProcessor {
         new Trainee(8L, "Julia", "Novak", "Julia.Novak", "Rz6%cH1mUv", true, LocalDate.of(1999, 12, 1), "5 Birch Road, Bello")));
 
    ArrayList<Trainer> trainerArray = new ArrayList<Trainer>(Arrays.asList(
-        new Trainer(1L, "Ann", "Lee", "Ann.Lee", "Tq7#vK2mXe", true, "Yoga"),
-        new Trainer(2L, "Marcus", "Cole", "Marcus.Cole", "bN4!rW9cZp", true, "Strength"),
-        new Trainer(3L, "Sofia", "Reyes", "Sofia.Reyes", "Yd8$hL3tQa", true, "Cardio"),
-        new Trainer(4L, "David", "Kim", "David.Kim", "mF5&xS6jVu", false, "Crossfit"),
-        new Trainer(5L, "Laura", "Petit", "Laura.Petit", "Cw2@pE7nGk", true, "Pilates")
+        new Trainer(1L, "Ann", "Lee", "Ann.Lee", "Tq7#vK2mXe", true, TrainingType.YOGA),
+        new Trainer(2L, "Marcus", "Cole", "Marcus.Cole", "bN4!rW9cZp", true, TrainingType.CARDIO),
+        new Trainer(3L, "Sofia", "Reyes", "Sofia.Reyes", "Yd8$hL3tQa", true, TrainingType.CARDIO),
+        new Trainer(4L, "David", "Kim", "David.Kim", "mF5&xS6jVu", false, TrainingType.PILATES),
+        new Trainer(5L, "Laura", "Petit", "Laura.Petit", "Cw2@pE7nGk", true, TrainingType.CROSSFIT)
 
 ));
 

@@ -1,4 +1,6 @@
 package com.mycompany.GymApp.DTO;
 
-public record TrainerDTO(String firstName, String lastName,String specialization) {}
+import com.mycompany.GymApp.model.TrainingType;
+
+public record TrainerDTO(String firstName, String lastName,TrainingType specialization) {}
 

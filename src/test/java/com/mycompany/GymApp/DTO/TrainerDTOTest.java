@@ -7,21 +7,23 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
+import com.mycompany.GymApp.model.TrainingType;
+
 class TrainerDTOTest {
 
     @Test
     void accessors_returnConstructorValues() {
-        TrainerDTO dto = new TrainerDTO("Anna", "Lee", "Yoga");
+        TrainerDTO dto = new TrainerDTO("Anna", "Lee", TrainingType.YOGA);
 
         assertEquals("Anna", dto.firstName());
         assertEquals("Lee", dto.lastName());
-        assertEquals("Yoga", dto.specialization());
+        assertEquals(TrainingType.YOGA, dto.specialization());
     }
 
     @Test
     void equals_sameValues_areEqualWithSameHashCode() {
-        TrainerDTO a = new TrainerDTO("Anna", "Lee", "Yoga");
-        TrainerDTO b = new TrainerDTO("Anna", "Lee", "Yoga");
+        TrainerDTO a = new TrainerDTO("Anna", "Lee", TrainingType.YOGA);
+        TrainerDTO b = new TrainerDTO("Anna", "Lee", TrainingType.YOGA);
 
         assertEquals(a, b);
         assertEquals(a.hashCode(), b.hashCode());
@@ -29,16 +31,16 @@ class TrainerDTOTest {
 
     @Test
     void equals_differentValues_areNotEqual() {
-        TrainerDTO base = new TrainerDTO("Anna", "Lee", "Yoga");
+        TrainerDTO base = new TrainerDTO("Anna", "Lee", TrainingType.YOGA);
 
-        assertNotEquals(base, new TrainerDTO("Maria", "Lee", "Yoga"));
-        assertNotEquals(base, new TrainerDTO("Anna", "Kim", "Yoga"));
-        assertNotEquals(base, new TrainerDTO("Anna", "Lee", "Crossfit"));
+        assertNotEquals(base, new TrainerDTO("Maria", "Lee", TrainingType.YOGA));
+        assertNotEquals(base, new TrainerDTO("Anna", "Kim", TrainingType.YOGA));
+        assertNotEquals(base, new TrainerDTO("Anna", "Lee", TrainingType.PILATES));
     }
 
     @Test
     void equals_nullAndOtherTypes_areNotEqual() {
-        TrainerDTO dto = new TrainerDTO("Anna", "Lee", "Yoga");
+        TrainerDTO dto = new TrainerDTO("Anna", "Lee", TrainingType.YOGA);
 
         assertNotEquals(null, dto);
         assertNotEquals("Anna", dto);
@@ -56,11 +58,11 @@ class TrainerDTOTest {
 
     @Test
     void toString_containsComponentNamesAndValues() {
-        String text = new TrainerDTO("Anna", "Lee", "Yoga").toString();
+        String text = new TrainerDTO("Anna", "Lee", TrainingType.YOGA).toString();
 
         assertTrue(text.contains("TrainerDTO"));
         assertTrue(text.contains("firstName=Anna"));
         assertTrue(text.contains("lastName=Lee"));
-        assertTrue(text.contains("specialization=Yoga"));
+        assertTrue(text.contains("specialization=" + TrainingType.YOGA));
     }
 }

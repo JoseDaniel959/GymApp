@@ -1,22 +1,24 @@
 package com.mycompany.GymApp.model.users;
 
+import com.mycompany.GymApp.model.TrainingType;
+
 public class Trainer extends User {
-    private String Specialization;
+    private TrainingType specialization;
 
     public Trainer(
         Long userId, String firstName, String lastName, String userName, String password, Boolean isActive, 
-            String specialization) {
+            TrainingType specialization) {
         super(userId,firstName, lastName,userName,password, isActive);
-        this.Specialization = specialization;
+        this.specialization = specialization;
     }
 
  
-    public String getSpecialization() {
-        return Specialization;
+    public TrainingType getSpecialization() {
+        return this.specialization;
     }
 
-    public void setSpecialization(String specialization) {
-        Specialization = specialization;
+    public void setSpecialization(TrainingType specialization) {
+        this.specialization = specialization;
     }
 
 }
