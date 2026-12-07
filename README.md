@@ -31,5 +31,5 @@ user:~$/GymApp mvn install
 2. El siguiente comando se encarga de ejecutar el proyecto
 
 ```console
-user:~$/GymApp mvn compile exec:java
+user:~$/mvn compile exec:java -Dexec.mainClass="com.mycompany.GymApp.GymApp"
 ```

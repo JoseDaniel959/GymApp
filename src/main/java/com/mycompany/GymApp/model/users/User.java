@@ -1,60 +1,60 @@
 package com.mycompany.GymApp.model.users;
 
 public abstract class User {
-    private Long UserId;
-    private String FirstName;
-    private String LastName;
-    private String Username;
-    private String PassWord;
-    private Boolean isActive;
+    private Long userId;
+    private String firstName;
+    private String lastName;
+    private String username;
+    private String password;
+    private boolean isActive;
 
-    public User(Long userId, String firstName, String lastName, String username, String passWord, Boolean isActive) {
-        UserId = userId;
-        FirstName = firstName;
-        LastName = lastName;
-        Username = username;
-        PassWord = passWord;
+    public User(Long userId, String firstName, String lastName, String username, String password, Boolean isActive) {
+        this.userId = userId;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.username = username;
+        this.password = password;
         this.isActive = isActive;
     }
 
     public Long getUserId() {
-        return UserId;
+        return userId;
     }
 
     public void setUserId(Long userId) {
-        UserId = userId;
+        this.userId = userId;
     }
 
     public String getFirstName() {
-        return FirstName;
+        return firstName;
     }
 
     public void setFirstName(String firstName) {
-        FirstName = firstName;
+        this.firstName = firstName;
     }
 
     public String getLastName() {
-        return LastName;
+        return lastName;
     }
 
     public void setLastName(String lastName) {
-        LastName = lastName;
+        this.lastName = lastName;
     }
 
     public String getUsername() {
-        return Username;
+        return username;
     }
 
     public void setUsername(String username) {
-        Username = username;
+        this.username = username;
     }
 
-    public String getPassWord() {
-        return PassWord;
+    public String getPassword() {
+        return password;
     }
 
-    public void setPassWord(String passWord) {
-        PassWord = passWord;
+    public void setPassword(String passWord) {
+        this.password = passWord;
     }
 
     public Boolean getIsActive() {
