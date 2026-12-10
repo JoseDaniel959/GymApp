@@ -2,7 +2,6 @@ package com.mycompany.GymApp.service;
 
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,10 +16,13 @@ import com.mycompany.GymApp.model.users.User;
 @Service
 public class TraineeService {
 
-    @Autowired
-    private TraineeDao traineeDao;
+    private final TraineeDao traineeDao;
 
     private static final CrudLogger logger = CrudLogger.of(TraineeService.class);
+
+    TraineeService(TraineeDao traineeDao) {
+        this.traineeDao = traineeDao;
+    }
 
     @Transactional(readOnly = true)
     public TraineeDTO selectByUsername(String username) throws Exception {
@@ -88,9 +90,6 @@ public class TraineeService {
         logger.deleted(traineeOptional.get().getId());
     }
 
-    public void setTraineeDao(TraineeDao traineeDao) {
-        this.traineeDao = traineeDao;
-    }
 
     @Transactional
     public TraineeDTO update(Long id, TraineeDTO traineeDTO) {

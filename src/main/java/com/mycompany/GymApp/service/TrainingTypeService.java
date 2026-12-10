@@ -3,9 +3,7 @@ package com.mycompany.GymApp.service;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import com.mycompany.GymApp.DAO.TrainingTypeDAO;
 import com.mycompany.GymApp.DTO.Mapper;
 import com.mycompany.GymApp.DTO.TrainingTypeDTO;
@@ -16,8 +14,11 @@ import jakarta.transaction.Transactional;
 @Service 
 public class TrainingTypeService {
     
-    @Autowired 
-    private TrainingTypeDAO trainingTypeDAO;
+    private final TrainingTypeDAO trainingTypeDAO;
+
+    TrainingTypeService(TrainingTypeDAO trainingTypeDAO) {
+        this.trainingTypeDAO = trainingTypeDAO;
+    }
 
     @Transactional 
     public List<TrainingTypeDTO> getTrainingTypes() throws Exception{

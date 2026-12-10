@@ -1,11 +1,8 @@
 package com.mycompany.GymApp.service;
 
 import java.util.Optional;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import com.mycompany.GymApp.DAO.TrainerDao;
 import com.mycompany.GymApp.DAO.TrainingTypeDAO;
 import com.mycompany.GymApp.DTO.Mapper;
@@ -19,13 +16,15 @@ import com.mycompany.GymApp.model.users.User;
 @Service
 public class TrainerService {
 
-    @Autowired
-    private TrainerDao trainerDao;
-
-    @Autowired
-    private TrainingTypeDAO trainingTypeDao;
+    private final TrainerDao trainerDao;
+    private final TrainingTypeDAO trainingTypeDao;
 
     private static final CrudLogger logger = CrudLogger.of(TrainerService.class);
+
+    TrainerService(TrainerDao trainerDao, TrainingTypeDAO trainingTypeDao) {
+        this.trainerDao = trainerDao;
+        this.trainingTypeDao = trainingTypeDao;
+    }
 
     @Transactional(readOnly = true)
     public TrainerDTO selectByUsername(String username) {
