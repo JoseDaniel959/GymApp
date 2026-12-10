@@ -9,7 +9,7 @@ Este es una aplicación de solo Spring Framework construida con el gestor de dep
 |-------------|---------|
 |OpenJDK | 25.0.5.1 |
 |Apache Maven|  3.8.7|
-| spring-boot-starter-parent| 4.2.0|
+|spring-boot-starter-parent| 4.2.0|
 |spring-boot-starter-webmvc| 4.2.0|
 |spring-boot-starter-tomcat-runtime|4.2.0|
 |spring-boot-starter-validation|4.2.0|
@@ -46,4 +46,32 @@ user:~$/GymApp mvn install
 
 ```console
 user:~$/GymApp mvn spring-boot:run -Dspring-boot.run.profiles=local
+```
+
+## Health Endpoints
+
+Se utiliza la dependencia actuator para implementar Custom endpoints para la aplicación. Para
+revisar los endpoints de actuator se debe de ir a la siguiente URL
+
+```bash
+http://localhost:8080/GymApp/actuator/health
+```
+
+Los siguientes endpoints son custom
+
+**Health endpoints**
+```bash
+# Endpoint para revisar latencia de la base de datos
+http://localhost:8080/GymApp/actuator/health/databaseLatency
+
+#Endpoint para revisar el uso de memoria de la aplicación
+http://localhost:8080/GymApp/actuator/health/memory
+```
+
+**Custom Prometheus**
+En el siguiente link se puede revisar los logs de prometeus que vienen por default y también los 
+2 custom asociados a las clases ``ExceptionMetricsAspect.java`` y `ServiceMetricsAspect.java`.
+
+```bash
+http://localhost:8080/GymApp/actuator/prometheus
 ```
