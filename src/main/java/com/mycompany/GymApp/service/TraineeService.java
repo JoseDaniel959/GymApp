@@ -30,7 +30,7 @@ public class TraineeService {
             throw new Exception("Usuario no existe");
         }
         Trainee traineeCreated = traineeOptional.get();
-        
+
         logger.selected(traineeCreated.getId());
 
         return Mapper.toTraineeDTO(traineeCreated);
@@ -71,7 +71,7 @@ public class TraineeService {
         } else if (!traineeOptional.get().getUser().getPassword().equals(password)) {
             throw new Exception("Usuario o Contraseña Incorrecto");
         }
-        
+
         return Mapper.toTraineeDTO(traineeOptional.get());
 
     }
@@ -84,7 +84,6 @@ public class TraineeService {
             throw new Exception("Usuario no existe");
         }
 
-
         traineeDao.delete(username);
         logger.deleted(traineeOptional.get().getId());
     }
@@ -93,5 +92,18 @@ public class TraineeService {
         this.traineeDao = traineeDao;
     }
 
+    @Transactional
+    public TraineeDTO update(Long id, TraineeDTO traineeDTO) {
+        Trainee trainee = traineeDao.get(traineeDTO.id())
+                .orElseThrow(() -> new IllegalArgumentException("Trainee not found: " + traineeDTO.id()));
+
+        User user = trainee.getUser();
+        user.setFirstName(traineeDTO.firstName());
+        user.setLastName(traineeDTO.lastName());
+        trainee.setAddress(traineeDTO.address());
+        trainee.setDateOfBirth(traineeDTO.dateOfBirth());
+
+        return Mapper.toTraineeDTO(trainee);
+    }
 
 }

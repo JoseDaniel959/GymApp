@@ -15,8 +15,7 @@ public class UserDao {
     @PersistenceContext
     private EntityManager entityManager;
 
-
-    public Optional<User> getById(Long userId){
+    public Optional<User> getById(Long userId) {
         return Optional.ofNullable(entityManager.find(User.class, userId));
 
     }

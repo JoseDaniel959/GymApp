@@ -1,6 +1,7 @@
 package com.mycompany.GymApp.DTO;
 
 import com.mycompany.GymApp.model.Training;
+import com.mycompany.GymApp.model.TrainingType;
 import com.mycompany.GymApp.model.users.Trainee;
 import com.mycompany.GymApp.model.users.Trainer;
 import com.mycompany.GymApp.model.users.User;
@@ -25,9 +26,9 @@ public class Mapper {
                 trainer.getUser().getLastName(),
                 trainer.getUser().getUsername(),
                 trainer.getUser().getIsActive(),
-                trainer.getSpecialization());
-
+                trainer.getSpecialization().getId());
     }
+
 
     public static UserDTO toUserDTO(User user) {
         return new UserDTO(
@@ -38,24 +39,20 @@ public class Mapper {
                 user.getIsActive());
     }
 
-    // public static User toUser(UserDTO userDTO){
-    //     return new User(
-    //         userDTO.firstName(),
-    //          userDTO.lastName(),
-    //          userDTO.username(),
-    //          userDTO.pass, null)
-    // }
 
-     public static TrainingDTO toTrainingDTO(Training training){
-     return new TrainingDTO(
-     training.getId(),
-     training.getTrainee().getId(),
-     training.getTrainer().getId(),
-     training.getTrainingName(),
-     training.getTrainingType(),
-     training.getTrainingDate(),
-     training.getTrainingDuration()
-     );
-     }
+    public static TrainingDTO toTrainingDTO(Training training) {
+        return new TrainingDTO(
+                training.getId(),
+                training.getTrainee().getId(),
+                training.getTrainer().getId(),
+                training.getTrainingName(),
+                training.getTrainingType().getId(),
+                training.getTrainingDate(),
+                training.getTrainingDuration());
+    }
+
+    public static TrainingTypeDTO toTrainingTypeDTO(TrainingType trainingType){
+        return new TrainingTypeDTO(trainingType.getId(), trainingType.getTrainingTypeName());
+    } 
 
 }

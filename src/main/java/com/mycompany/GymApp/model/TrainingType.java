@@ -35,4 +35,39 @@ public class TrainingType {
         this.trainingTypeName = trainingTypeName;
 
     }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getTrainingTypeName() {
+        return trainingTypeName;
+    }
+
+    public void setTrainingTypeName(String trainingTypeName) {
+        this.trainingTypeName = trainingTypeName;
+    }
+
+    public List<Trainer> getTrainer() {
+        return trainer;
+    }
+
+    public void setTrainer(List<Trainer> trainer) {
+        this.trainer = trainer;
+    }
+
+    public List<Training> getTraining() {
+        return training;
+    }
+
+    public void setTraining(List<Training> training) {
+        this.training = training;
+    }
+
+    
+    
 }

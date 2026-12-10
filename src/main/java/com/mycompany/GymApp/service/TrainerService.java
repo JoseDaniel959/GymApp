@@ -7,10 +7,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.mycompany.GymApp.DAO.TrainerDao;
+import com.mycompany.GymApp.DAO.TrainingTypeDAO;
 import com.mycompany.GymApp.DTO.Mapper;
 import com.mycompany.GymApp.DTO.TrainerDTO;
 import com.mycompany.GymApp.Logger.CrudLogger;
 import com.mycompany.GymApp.Utils.PasswordGenerator;
+import com.mycompany.GymApp.model.TrainingType;
 import com.mycompany.GymApp.model.users.Trainer;
 import com.mycompany.GymApp.model.users.User;
 
@@ -19,6 +21,9 @@ public class TrainerService {
 
     @Autowired
     private TrainerDao trainerDao;
+
+    @Autowired
+    private TrainingTypeDAO trainingTypeDao;
 
     private static final CrudLogger logger = CrudLogger.of(TrainerService.class);
 
@@ -31,27 +36,31 @@ public class TrainerService {
         }
 
         Trainer selectedTrainer = traineeOptional.get();
-
+        System.out.println("me seleccionaron " + selectedTrainer);
         logger.selected(selectedTrainer.getId());
 
         return Mapper.toTrainerDTO(traineeOptional.get());
     }
 
     @Transactional
-    public TrainerDTO create(TrainerDTO traineeDTO) {
+    public TrainerDTO create(TrainerDTO trainerDTO) {
 
-        String traineeUserName = traineeDTO.firstName() + "." + traineeDTO.lastName();
+        TrainingType specialization = trainingTypeDao.findById(trainerDTO.specialization())
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Training type not found: " + trainerDTO.specialization()));
+
+        String traineeUserName = trainerDTO.firstName() + "." + trainerDTO.lastName();
         if (trainerDao.getByUsername(traineeUserName).isPresent()) {
             traineeUserName = traineeUserName + trainerDao.getTotalOfUser();
         }
         User newUser = new User(
-                traineeDTO.firstName(),
-                traineeDTO.lastName(),
+                trainerDTO.firstName(),
+                trainerDTO.lastName(),
                 traineeUserName,
                 PasswordGenerator.generatePassword(10),
                 false);
 
-        Trainer newTrainer = new Trainer(traineeDTO.specialization(), newUser);
+        Trainer newTrainer = new Trainer(specialization, newUser);
         Trainer createTrainer = trainerDao.save(newTrainer);
 
         logger.created(createTrainer.getId());
@@ -59,10 +68,10 @@ public class TrainerService {
         return Mapper.toTrainerDTO(createTrainer);
     }
 
-     @Transactional
+    @Transactional
     public TrainerDTO logIn(String username, String password) throws Exception {
         Optional<Trainer> trainerOptional = trainerDao.getByUsername(username);
-        
+
         if (trainerOptional.isEmpty()) {
             throw new Exception("Usuario o Contraseña Incorrecto");
         } else if (!trainerOptional.get().getUser().getPassword().equals(password)) {
@@ -71,6 +80,23 @@ public class TrainerService {
 
         return Mapper.toTrainerDTO(trainerOptional.get());
 
+    }
+
+    @Transactional
+    public TrainerDTO update(Long id, TrainerDTO trainerDTO) {
+        Trainer trainer = trainerDao.get(id)
+                .orElseThrow(() -> new IllegalArgumentException("Trainer not found: " + trainerDTO.id()));
+
+        TrainingType specialization = trainingTypeDao.findById(trainerDTO.specialization())
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Training type not found: " + trainerDTO.specialization()));
+
+        User user = trainer.getUser();
+        user.setFirstName(trainerDTO.firstName());
+        user.setLastName(trainerDTO.lastName());
+        trainer.setSpecialization(specialization);
+
+        return Mapper.toTrainerDTO(trainer);
     }
 
 }
