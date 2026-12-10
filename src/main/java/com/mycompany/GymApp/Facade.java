@@ -1,6 +1,5 @@
 package com.mycompany.GymApp;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import com.mycompany.GymApp.service.TraineeService;
@@ -16,7 +15,6 @@ public class Facade {
     TrainerService trainerService;
     TrainingService trainingService;
 
-    @Autowired
     public Facade(
         UserService userService,
         TraineeService traineeService,

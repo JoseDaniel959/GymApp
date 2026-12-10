@@ -1,6 +1,5 @@
 package com.mycompany.GymApp.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -19,8 +18,11 @@ import jakarta.validation.Valid;
 @RequestMapping(value = "/trainers")
 public class TrainerController {
 
-    @Autowired
-    private TrainerService trainerService;
+    private final TrainerService trainerService;
+
+    TrainerController(TrainerService trainerService) {
+        this.trainerService = trainerService;
+    }
 
     @GetMapping("/{username}")
     public ResponseEntity<TrainerDTO> getTrainerById(
@@ -34,7 +36,8 @@ public class TrainerController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<TrainerDTO> updateTrainee(@PathVariable("id") Long id, @Valid @RequestBody TrainerDTO trainerDTO) {
+    public ResponseEntity<TrainerDTO> updateTrainee(@PathVariable("id") Long id,
+            @Valid @RequestBody TrainerDTO trainerDTO) {
         return ResponseEntity.ok(trainerService.update(id, trainerDTO));
     }
 
