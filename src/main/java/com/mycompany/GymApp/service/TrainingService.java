@@ -5,10 +5,7 @@ import jakarta.transaction.Transactional;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import com.mycompany.GymApp.DAO.TraineeDao;
 import com.mycompany.GymApp.DAO.TrainerDao;
 import com.mycompany.GymApp.DAO.TrainingDao;
@@ -25,16 +22,17 @@ import com.mycompany.GymApp.model.users.Trainer;
 @Service
 public class TrainingService {
 
-    @Autowired
-    private TrainingDao trainingDao;
-
-    @Autowired
-    private TrainerDao trainerDao;
-
-    @Autowired
-    private TraineeDao traineeDao;
+    private final TrainingDao trainingDao;
+    private final TrainerDao trainerDao;
+    private final TraineeDao traineeDao;
 
     private static final CrudLogger logger = CrudLogger.of(TrainingService.class);
+
+    TrainingService(TrainingDao trainingDao, TrainerDao trainerDao, TraineeDao traineeDao) {
+        this.trainingDao = trainingDao;
+        this.trainerDao = trainerDao;
+        this.traineeDao = traineeDao;
+    }
 
     @Transactional
     public TrainingDTO addTraining(TrainingDTO trainingRequestDTO) throws Exception {

@@ -2,9 +2,7 @@ package com.mycompany.GymApp.service;
 
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import com.mycompany.GymApp.DAO.UserDao;
 import com.mycompany.GymApp.DTO.IUserDTO;
 import com.mycompany.GymApp.DTO.Mapper;
@@ -20,10 +18,13 @@ import jakarta.transaction.Transactional;
 @Service
 public class UserService {
 
-    @Autowired
-    private UserDao userDao;
+    private final UserDao userDao;
 
     private static final CrudLogger logger = CrudLogger.of(User.class);
+
+    UserService(UserDao userDao) {
+        this.userDao = userDao;
+    }
 
     @Transactional
     public UserDTO changePassWord(ChangePasswordRequestDTO dto) throws Exception {

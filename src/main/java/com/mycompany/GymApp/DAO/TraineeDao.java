@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.Optional;
 import org.springframework.stereotype.Repository;
 
-import com.mycompany.GymApp.DTO.Mapper;
-import com.mycompany.GymApp.DTO.TraineeDTO;
 import com.mycompany.GymApp.model.users.Trainee;
 import com.mycompany.GymApp.model.users.Trainer;
 import com.mycompany.GymApp.model.users.User;

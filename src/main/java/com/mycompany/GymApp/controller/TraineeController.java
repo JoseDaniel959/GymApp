@@ -1,10 +1,8 @@
 package com.mycompany.GymApp.controller;
 
-import com.mycompany.GymApp.service.TrainerService;
 
 import jakarta.validation.Valid;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -26,8 +24,12 @@ import org.springframework.web.bind.annotation.PutMapping;
 @RequestMapping("/trainees")
 public class TraineeController {
 
-    @Autowired 
-    TraineeService traineeService;
+    final TraineeService traineeService;
+
+
+    TraineeController(TraineeService traineeService) {
+        this.traineeService = traineeService;
+    }
 
 
     @GetMapping("/{username}")

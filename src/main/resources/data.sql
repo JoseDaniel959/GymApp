@@ -11,7 +11,7 @@ INSERT INTO users (id, first_name, last_name, username, password, is_active) VAL
 (10, 'Mia',    'Anderson', 'Mia.Anderson',  'pass1234', true);
 
 
-INSERT INTO trainingtype (id, trainig_type_name   ) VALUES
+INSERT INTO training_type (id, trainig_type_name   ) VALUES
 (1, 'Fitness'),
 (2, 'Yoga'),
 (3, 'Zumba'),
@@ -65,18 +65,13 @@ SELECT setval(
 );
 
 SELECT setval(
-    pg_get_serial_sequence('trainingtype', 'id'),
-    (SELECT MAX(id) FROM trainingtype)
+    pg_get_serial_sequence('training_type', 'id'),
+    (SELECT MAX(id) FROM training_type)
 );
 
 SELECT setval(
     pg_get_serial_sequence('trainer', 'id'),
     (SELECT MAX(id) FROM trainer)
-);
-
-SELECT setval(
-    pg_get_serial_sequence('trainingtype', 'id'),
-    (SELECT MAX(id) FROM trainingtype)
 );
 
 SELECT setval(
