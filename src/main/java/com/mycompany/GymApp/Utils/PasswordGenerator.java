@@ -2,7 +2,10 @@ package com.mycompany.GymApp.Utils;
 
 import java.security.SecureRandom;
 
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
 public class PasswordGenerator {
+    private static BCryptPasswordEncoder encoder = new BCryptPasswordEncoder(10);
 
     private static final String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
             "abcdefghijklmnopqrstuvwxyz" +
@@ -20,7 +23,7 @@ public class PasswordGenerator {
     }
 
     public static String generatePassword() {
-        return generatePassword(10);
+        return encoder.encode(generatePassword(10));
     }
 
 }

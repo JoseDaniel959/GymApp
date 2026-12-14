@@ -8,6 +8,9 @@ import com.mycompany.GymApp.DTO.Requests.User.ChangePasswordRequestDTO;
 import com.mycompany.GymApp.DTO.Requests.User.LogInRequestDTO;
 import com.mycompany.GymApp.service.UserService;
 import jakarta.validation.Valid;
+
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -26,7 +29,16 @@ public class UserController {
 
     @GetMapping("/login")
     public ResponseEntity<UserDTO> logIn(@Valid @RequestBody LogInRequestDTO logInRequestDTO) throws Exception {
-        return ResponseEntity.ok(userService.logIn(logInRequestDTO));
+        HttpHeaders headers = new HttpHeaders();
+        headers.add("access_token",
+                userService.generateToken(logInRequestDTO.username())
+            );
+        UserDTO userDTO = userService.logIn(logInRequestDTO);
+        ResponseEntity<UserDTO> responseEntity = new ResponseEntity<>(
+                userDTO,
+                headers,
+                HttpStatusCode.valueOf(200));
+        return responseEntity;
     }
 
     @PutMapping("/change-password")

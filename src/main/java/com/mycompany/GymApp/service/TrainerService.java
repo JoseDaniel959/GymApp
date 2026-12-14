@@ -56,7 +56,7 @@ public class TrainerService {
                 trainerDTO.firstName(),
                 trainerDTO.lastName(),
                 traineeUserName,
-                PasswordGenerator.generatePassword(10),
+                PasswordGenerator.generatePassword(),
                 false);
 
         Trainer newTrainer = new Trainer(specialization, newUser);
