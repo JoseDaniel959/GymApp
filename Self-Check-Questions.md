@@ -51,11 +51,20 @@ Circular dependencies indicate that two or more classes or modules depend on eac
 This can be a sign of poor separation of concerns or an incorrectly structured architecture.
 As a result, the application becomes harder to maintain, test, and modify because changes in one component can affect other components.
 
-10.How can an application remain maintainable as its functionality grows?
-What is the difference between execution flow and dependency direction?
-How would you identify a class that has too many responsibilities?
-When does introducing another architectural layer improve the design?
-When does an additional layer create unnecessary complexity?
+10. How can an application remain maintainable as its functionality grows?
+
+An application can remain maintainable while the code its placed properly on each layer.It useful mantain a code format as camelCase.Avoiding creating 
+tighl coupled components.
+
+11. What is the difference between execution flow and dependency direction?
+
+12. How would you identify a class that has too many responsibilities?
+I would identify that class when it uses many objects from other clasess, if it a long class then it is another factor to allow for.
+
+13. When does introducing another architectural layer improve the design?
+when a new layer of abstraction is required, for example a repository layer, some configuration layer, or a frontend layer.
+
+14. When does an additional layer create unnecessary complexity?
 Which parts of the GYM application should remain independent of the selected persistence technology?
 
 **Domain Modelling**
