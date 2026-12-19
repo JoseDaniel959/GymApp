@@ -34,6 +34,8 @@ public class TrainingService {
         this.traineeDao = traineeDao;
     }
 
+
+    //ask the microservirce for the hours
     @Transactional
     public TrainingDTO addTraining(TrainingDTO trainingRequestDTO) throws Exception {
         Optional<Trainee> traineeOptional = traineeDao.get(trainingRequestDTO.traineeId());
@@ -163,4 +165,7 @@ public class TrainingService {
         return trainerDao.getTrainersNotAssignedToTrainee(traineeUsername)
                 .orElse(List.of());
     }
+
+    //add Training to microservice
+    //Service and endpoint 
 }

@@ -42,6 +42,7 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        //cadena de responsabilidad
         http.csrf(csrf -> csrf.disable())
                 .cors(Customizer.withDefaults()) 
                 .authenticationProvider(authenticationProvider())
