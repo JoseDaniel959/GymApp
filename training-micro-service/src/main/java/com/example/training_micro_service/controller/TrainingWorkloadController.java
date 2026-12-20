@@ -7,9 +7,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.training_micro_service.DTO.CreateTrainerWorkloadRequestDTO;
 import com.example.training_micro_service.service.TrainingWorloadService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController
-@RequestMapping("trainersWorkload/")
+@RequestMapping("/")
 public class TrainingWorkloadController {
 
     private final TrainingWorloadService trainingWorloadService;
@@ -17,10 +21,18 @@ public class TrainingWorkloadController {
         this.trainingWorloadService = trainingWorloadService;
     }   
 
-    @PostMapping("create")
-    public ResponseEntity writeTrainersWorkload(CreateTrainerWorkloadRequestDTO request){
-        
-        return ResponseEntity.ok("");
+    @GetMapping("{username}")
+    public String getMethodName(@RequestParam String param, @PathVariable String username) {
+        return new String();
     }
+    
+    
+    @PostMapping
+    public ResponseEntity<Void> writeTrainersWorkload(CreateTrainerWorkloadRequestDTO request){
+        trainingWorloadService.updateTrainersWorkload(request);
+        return ResponseEntity.ok().build();
+    }
+
+
     
 }

@@ -7,6 +7,6 @@ import lombok.Data;
 
 @Data
 public class YearSummary {
-    private Integer Year;
+    private int Year;
     private List<MonthSummary> months = new ArrayList<>();
 }

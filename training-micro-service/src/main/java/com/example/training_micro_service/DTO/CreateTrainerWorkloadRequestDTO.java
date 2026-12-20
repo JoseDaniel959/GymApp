@@ -2,16 +2,32 @@ package com.example.training_micro_service.DTO;
 
 import java.time.LocalDate;
 
-enum ActionType{
-    ADD,DELETE
-} 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 
 public record CreateTrainerWorkloadRequestDTO(
+    @NotBlank(message = "trainerUsername must not be blank") 
     String trainerUsername,
+   
+    @NotBlank(message = "trainerFirstName must not be blank") 
     String trainerFirstName,
+    
+    @NotBlank(message = "trainerLastName must not be blank")
     String trainerLastName,
-    boolean IsActive,
+    
+    @NotNull(message = "isActive must not be null") 
+    Boolean isActive,
+    
+    @NotNull(message = "trainingDate must not be null") 
     LocalDate trainingDate,
-    Long trainingDuration,
+    
+    @NotNull(message = "trainingDuration must not be null")
+    @Positive(message = "trainingDuration must be positive") Long trainingDuration,
+    
+    @NotNull(message = "actionType must not be null") 
     ActionType actionType
 ) {}
+
+

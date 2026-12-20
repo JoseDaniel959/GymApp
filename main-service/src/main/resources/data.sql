@@ -46,17 +46,17 @@ INSERT INTO trainerxtrainee (trainer_id, trainee_id) VALUES
 (4, 6);
 
 
-INSERT INTO training (id, training_name , training_date, training_duration , trainer_id, trainee_id, training_type_id) VALUES
-(1,  'Morning Cardio',      '2025-01-10', 60, 1, 1, 1),
-(2,  'Strength Basics',     '2025-01-12', 45, 1, 2, 1),
-(3,  'Power Session',       '2025-01-15', 90, 1, 3, 1),
-(4,  'Sunrise Yoga',        '2025-01-11', 60, 2, 2, 2),
-(5,  'Relaxing Flow',       '2025-01-18', 45, 2, 4, 2),
-(6,  'Zumba Party',         '2025-01-13', 60, 3, 3, 3),
-(7,  'Dance Cardio',        '2025-01-20', 50, 3, 5, 3),
-(8,  'Zumba Evening',       '2025-01-22', 60, 3, 6, 3),
-(9,  'Heavy Lifting',       '2025-01-14', 75, 4, 1, 5),
-(10, 'Resistance Circuit',  '2025-01-25', 60, 4, 6, 5);
+-- INSERT INTO training (id, training_name , training_date, training_duration , trainer_id, trainee_id, training_type_id) VALUES
+-- (1,  'Morning Cardio',      '2025-01-10', 60, 1, 1, 1),
+-- (2,  'Strength Basics',     '2025-01-12', 45, 1, 2, 1),
+-- (3,  'Power Session',       '2025-01-15', 90, 1, 3, 1),
+-- (4,  'Sunrise Yoga',        '2025-01-11', 60, 2, 2, 2),
+-- (5,  'Relaxing Flow',       '2025-01-18', 45, 2, 4, 2),
+-- (6,  'Zumba Party',         '2025-01-13', 60, 3, 3, 3),
+-- (7,  'Dance Cardio',        '2025-01-20', 50, 3, 5, 3),
+-- (8,  'Zumba Evening',       '2025-01-22', 60, 3, 6, 3),
+-- (9,  'Heavy Lifting',       '2025-01-14', 75, 4, 1, 5),
+-- (10, 'Resistance Circuit',  '2025-01-25', 60, 4, 6, 5);
 
 
 SELECT setval(
@@ -80,8 +80,8 @@ SELECT setval(
 );
 
 
-SELECT setval(
-    pg_get_serial_sequence('training', 'id'),
-    (SELECT MAX(id) FROM training)
-);
+-- SELECT setval(
+--     pg_get_serial_sequence('training', 'id'),
+--     (SELECT MAX(id) FROM training)
+-- );
 
