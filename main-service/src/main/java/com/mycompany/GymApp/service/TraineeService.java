@@ -49,7 +49,7 @@ public class TraineeService {
                 traineeDTO.firstName(),
                 traineeDTO.lastName(),
                 traineeUserName,
-                PasswordGenerator.generatePassword(10),
+                PasswordGenerator.generatePassword(),
                 false);
 
         Trainee newTraine = new Trainee(

@@ -46,6 +46,8 @@ public class TrainingService {
         this.workLoadClient = workLoadClient;
     }
 
+
+    //ask the microservirce for the hours
     @Transactional
     public TrainingDTO addTraining(TrainingDTO trainingRequestDTO) throws Exception {
         Optional<Trainee> traineeOptional = traineeDao.get(trainingRequestDTO.traineeId());

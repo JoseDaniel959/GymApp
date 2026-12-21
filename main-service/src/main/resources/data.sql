@@ -1,14 +1,14 @@
 INSERT INTO users (id, first_name, last_name, username, password, is_active) VALUES
-(1,  'John',   'Smith',    'John.Smith',    'pass1234', true),
-(2,  'Emma',   'Johnson',  'Emma.Johnson',  'pass1234', true),
-(3,  'Carlos', 'Ramirez',  'Carlos.Ramirez','pass1234', true),
-(4,  'Sofia',  'Martinez', 'Sofia.Martinez','pass1234', false),
-(5,  'Liam',   'Brown',    'Liam.Brown',    'pass1234', true),
-(6,  'Olivia', 'Davis',    'Olivia.Davis',  'pass1234', true),
-(7,  'Noah',   'Wilson',   'Noah.Wilson',   'pass1234', true),
-(8,  'Ava',    'Garcia',   'Ava.Garcia',    'pass1234', true),
-(9,  'Lucas',  'Lopez',    'Lucas.Lopez',   'pass1234', false),
-(10, 'Mia',    'Anderson', 'Mia.Anderson',  'pass1234', true);
+(1,  'John',   'Smith',    'John.Smith',    '$2a$10$42bQTub3bPCqRkYxU6Gww.puRUwudLaph.8hSaFSo1jaFlfLQfnf6', true),
+(2,  'Emma',   'Johnson',  'Emma.Johnson',  '$2a$10$42bQTub3bPCqRkYxU6Gww.puRUwudLaph.8hSaFSo1jaFlfLQfnf6', true),
+(3,  'Carlos', 'Ramirez',  'Carlos.Ramirez','$2a$10$42bQTub3bPCqRkYxU6Gww.puRUwudLaph.8hSaFSo1jaFlfLQfnf6', true),
+(4,  'Sofia',  'Martinez', 'Sofia.Martinez','$2a$10$42bQTub3bPCqRkYxU6Gww.puRUwudLaph.8hSaFSo1jaFlfLQfnf6', false),
+(5,  'Liam',   'Brown',    'Liam.Brown',    '$2a$10$42bQTub3bPCqRkYxU6Gww.puRUwudLaph.8hSaFSo1jaFlfLQfnf6', true),
+(6,  'Olivia', 'Davis',    'Olivia.Davis',  '$2a$10$42bQTub3bPCqRkYxU6Gww.puRUwudLaph.8hSaFSo1jaFlfLQfnf6', true),
+(7,  'Noah',   'Wilson',   'Noah.Wilson',   '$2a$10$42bQTub3bPCqRkYxU6Gww.puRUwudLaph.8hSaFSo1jaFlfLQfnf6', true),
+(8,  'Ava',    'Garcia',   'Ava.Garcia',    '$2a$10$42bQTub3bPCqRkYxU6Gww.puRUwudLaph.8hSaFSo1jaFlfLQfnf6', true),
+(9,  'Lucas',  'Lopez',    'Lucas.Lopez',   '$2a$10$42bQTub3bPCqRkYxU6Gww.puRUwudLaph.8hSaFSo1jaFlfLQfnf6', false),
+(10, 'Mia',    'Anderson', 'Mia.Anderson',  '$2a$10$42bQTub3bPCqRkYxU6Gww.puRUwudLaph.8hSaFSo1jaFlfLQfnf6', true);
 
 
 INSERT INTO training_type (id, trainig_type_name   ) VALUES

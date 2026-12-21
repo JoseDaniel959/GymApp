@@ -21,10 +21,12 @@ public class UserDao {
     }
 
     public Optional<User> getByUsername(String username) {
+        System.out.println("username from dao" + username);
         return entityManager
                 .createQuery("SELECT u FROM User u WHERE u.username = :username", User.class)
                 .setParameter("username", username)
-                .getResultStream()
+                .getResultList()
+                .stream()
                 .findFirst();
     }
 

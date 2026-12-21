@@ -20,10 +20,10 @@ class PasswordGeneratorTest {
     }
 
     @Test
-    void generatePassword_withoutArguments_returnsDefaultLengthOfTen() {
+    void generatePassword_withoutArguments_returnsDefaultLengthOfSixty() {
         String password = PasswordGenerator.generatePassword();
 
-        assertEquals(10, password.length());
+        assertEquals(60, password.length());
     }
 
     @Test
