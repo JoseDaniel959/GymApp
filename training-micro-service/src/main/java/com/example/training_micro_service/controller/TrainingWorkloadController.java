@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 
 @RestController
-@RequestMapping("/")
+@RequestMapping("/trainingWorkload")
 public class TrainingWorkloadController {
 
     private final TrainingWorloadService trainingWorloadService;
@@ -22,7 +22,7 @@ public class TrainingWorkloadController {
     }   
 
     @GetMapping("{username}")
-    public String getMethodName(@RequestParam String param, @PathVariable String username) {
+    public String getTrainerWorkload(@RequestParam String param, @PathVariable String username) {
         return new String();
     }
     

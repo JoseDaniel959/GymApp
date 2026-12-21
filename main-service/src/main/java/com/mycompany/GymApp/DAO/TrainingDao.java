@@ -8,7 +8,6 @@ import org.springframework.stereotype.Component;
 import com.mycompany.GymApp.model.Training;
 import com.mycompany.GymApp.model.TrainingType;
 
-
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 
@@ -22,10 +21,9 @@ public class TrainingDao {
     return Optional.ofNullable(entityManager.find(TrainingType.class, id));
   }
 
-  public Optional<Training> addTraining(Training newTrainig) {
+  public Training addTraining(Training newTrainig) {
     entityManager.persist(newTrainig);
-    System.out.println("soy el new trainng " + newTrainig.toString());
-    return Optional.ofNullable(newTrainig);
+    return newTrainig;
 
   }
 
@@ -82,6 +80,14 @@ public class TrainingDao {
         .getResultList();
 
     return result.isEmpty() ? Optional.empty() : Optional.of(result);
+  }
+
+  public Optional<Training> findById(long id) {
+    return Optional.ofNullable(entityManager.find(Training.class, id));
+  }
+
+  public void delete(Training training) {
+    entityManager.remove(training);
   }
 
 }

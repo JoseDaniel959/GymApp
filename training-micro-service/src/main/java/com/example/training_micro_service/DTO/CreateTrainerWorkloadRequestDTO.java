@@ -16,7 +16,7 @@ public record CreateTrainerWorkloadRequestDTO(
     
     @NotBlank(message = "trainerLastName must not be blank")
     String trainerLastName,
-    
+       
     @NotNull(message = "isActive must not be null") 
     Boolean isActive,
     
