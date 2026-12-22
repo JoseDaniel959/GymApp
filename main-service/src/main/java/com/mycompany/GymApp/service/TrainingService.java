@@ -80,6 +80,7 @@ public class TrainingService {
                 trainingRequestDTO.trainingDuration(),
                 ActionType.ADD);
 
+                System.out.println("workload " + workloadClientRequest);
         Training createdTrainig = trainingDao.addTraining(newTraining);
         workLoadClient.writeTrainersWorkload(workloadClientRequest);
 
