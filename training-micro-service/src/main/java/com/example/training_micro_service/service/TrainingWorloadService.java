@@ -4,9 +4,9 @@ import java.time.Month;
 
 import org.springframework.stereotype.Service;
 
-import com.example.Exceptions.TrainerNotFoundException;
 import com.example.training_micro_service.DTO.ActionType;
 import com.example.training_micro_service.DTO.CreateTrainerWorkloadRequestDTO;
+import com.example.training_micro_service.Exceptions.TrainerNotFoundException;
 import com.example.training_micro_service.model.TrainerSummary;
 import com.example.training_micro_service.repository.TrainingWorkloadRepository;
 

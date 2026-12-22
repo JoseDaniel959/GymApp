@@ -1,4 +1,4 @@
-package com.example.Exceptions;
+package com.example.training_micro_service.Exceptions;
 
 import java.util.HashMap;
 import java.util.Map;
