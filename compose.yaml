@@ -1,0 +1,15 @@
+services:
+  activemq:
+    image: apache/activemq-classic:latest
+    container_name: activemq
+    ports:
+      - "61616:61616"  # OpenWire/JMS port
+      - "8161:8161"    # Web console
+    environment:
+      - JAVA_OPTS=-Xmx512m
+    volumes:
+      - activemq_data:/opt/activemq/data
+    restart: unless-stopped
+
+volumes:
+  activemq_data:
