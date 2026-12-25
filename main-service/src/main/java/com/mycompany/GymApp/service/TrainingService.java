@@ -6,9 +6,14 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
+
+import com.mycompany.GymApp.Client.ActionType;
+import com.mycompany.GymApp.Client.CreateTrainerWorkloadRequestDTO;
+import com.mycompany.GymApp.Client.WorkLoadClient;
 import com.mycompany.GymApp.DAO.TraineeDao;
 import com.mycompany.GymApp.DAO.TrainerDao;
 import com.mycompany.GymApp.DAO.TrainingDao;
+import com.mycompany.GymApp.DAO.UserDao;
 import com.mycompany.GymApp.DTO.Mapper;
 import com.mycompany.GymApp.DTO.TrainingDTO;
 import com.mycompany.GymApp.DTO.Requests.Training.TraineeTrainingsCriteriaRequestDTO;
@@ -18,6 +23,7 @@ import com.mycompany.GymApp.model.Training;
 import com.mycompany.GymApp.model.TrainingType;
 import com.mycompany.GymApp.model.users.Trainee;
 import com.mycompany.GymApp.model.users.Trainer;
+import com.mycompany.GymApp.model.users.User;
 
 @Service
 public class TrainingService {
@@ -25,13 +31,19 @@ public class TrainingService {
     private final TrainingDao trainingDao;
     private final TrainerDao trainerDao;
     private final TraineeDao traineeDao;
-
+    private final WorkLoadClient workLoadClient;
     private static final CrudLogger logger = CrudLogger.of(TrainingService.class);
 
-    TrainingService(TrainingDao trainingDao, TrainerDao trainerDao, TraineeDao traineeDao) {
+    TrainingService(
+            TrainingDao trainingDao,
+            TrainerDao trainerDao,
+            TraineeDao traineeDao,
+            WorkLoadClient workLoadClient,
+            UserDao userDao) {
         this.trainingDao = trainingDao;
         this.trainerDao = trainerDao;
         this.traineeDao = traineeDao;
+        this.workLoadClient = workLoadClient;
     }
 
 
@@ -46,15 +58,31 @@ public class TrainingService {
         } else if (trainingTypeOptional.isEmpty()) {
             throw new Exception("TrainingType no existe en la base de datos");
         }
+
+        Trainer trainer = trainerOptional.get();
+
         Training newTraining = new Training(
                 traineeOptional.get(),
-                trainerOptional.get(),
+                trainer,
                 trainingRequestDTO.trainingName(),
                 trainingTypeOptional.get(),
                 trainingRequestDTO.trainingDate(),
                 trainingRequestDTO.trainingDuration());
 
-        Training createdTrainig = trainingDao.addTraining(newTraining).get();
+        User trainerUser = trainer.getUser();
+
+        CreateTrainerWorkloadRequestDTO workloadClientRequest = new CreateTrainerWorkloadRequestDTO(
+                trainerUser.getUsername(),
+                trainerUser.getFirstName(),
+                trainerUser.getLastName(),
+                trainerUser.getIsActive(),
+                trainingRequestDTO.trainingDate(),
+                trainingRequestDTO.trainingDuration(),
+                ActionType.ADD);
+
+                System.out.println("workload " + workloadClientRequest);
+        Training createdTrainig = trainingDao.addTraining(newTraining);
+        workLoadClient.writeTrainersWorkload(workloadClientRequest);
 
         logger.created(createdTrainig.getId());
         return Mapper.toTrainingDTO(createdTrainig);
@@ -143,13 +171,11 @@ public class TrainingService {
             new Exception("No se encontraron trainings con los criterios dados");
         }
 
-
-
         return trainingList
-        .get()
-        .stream()
-        .map(Mapper::toTrainingDTO)
-        .toList();
+                .get()
+                .stream()
+                .map(Mapper::toTrainingDTO)
+                .toList();
     }
 
     @Transactional
@@ -166,6 +192,28 @@ public class TrainingService {
                 .orElse(List.of());
     }
 
-    //add Training to microservice
-    //Service and endpoint 
+    @Transactional
+    public void deleteTraining(long id) throws Exception {
+        Optional<Training> trainingToRemove = trainingDao.findById(id);
+        if (trainingToRemove.isEmpty()) {
+            throw new Exception("training not found");
+        }
+
+        Training trainigToRemove = trainingToRemove.get();
+        Trainer trainer = trainigToRemove.getTrainer();
+        User trainerUser = trainer.getUser();
+        CreateTrainerWorkloadRequestDTO workloadClientRequest = new CreateTrainerWorkloadRequestDTO(
+                trainerUser.getUsername(),
+                trainerUser.getFirstName(),
+                trainerUser.getLastName(),
+                trainerUser.getIsActive(),
+                trainigToRemove.getTrainingDate(),
+                trainigToRemove.getTrainingDuration(),
+                ActionType.DELETE);
+        
+        trainingDao.delete(trainigToRemove);
+        workLoadClient.writeTrainersWorkload(workloadClientRequest);
+
+    }
+
 }
