@@ -6,7 +6,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.mycompany.GymApp.Client.WorkLoadClient;
 import com.mycompany.GymApp.DTO.TrainingDTO;
 import com.mycompany.GymApp.DTO.Requests.Training.TraineeTrainingsCriteriaRequestDTO;
 import com.mycompany.GymApp.DTO.Requests.Training.TrainerTrainingCriteriaRequestDTO;
@@ -23,8 +22,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 public class TrainingController {
     private final TrainingService trainingService;
     TrainingController(
-        TrainingService trainingService,
-        WorkLoadClient workloadClient
+        TrainingService trainingService
     ) {
         this.trainingService = trainingService;
     }

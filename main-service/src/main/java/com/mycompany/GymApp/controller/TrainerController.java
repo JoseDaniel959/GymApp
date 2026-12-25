@@ -25,13 +25,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class TrainerController {
 
     private final TrainerService trainerService;
-    private final WorkLoadClient workLoadClient;
 
     TrainerController(
-            TrainerService trainerService,
-            WorkLoadClient workLoadClient) {
+            TrainerService trainerService) {
         this.trainerService = trainerService;
-        this.workLoadClient = workLoadClient;
     }
 
     @GetMapping("/{username}")
